@@ -93,6 +93,17 @@ Products that run on the user's device. A product whose job needs the network (a
   - Fix with the smallest change, and add a test that fails without it.
   - When findings keep coming round after round on the same area, stop and ask the owner whether the design should be simpler, instead of adding another fix.
 
+### 7. Translation
+
+Decided 2026-12-02, owner's fixed rule, every Grind app: all Grind apps read as one family in each language, and as the operating system itself does.
+
+- Use the system's own words in each language (Apple's current UI and support pages on Apple platforms): menus, keys, the Trash, Quick Look. Check them there rather than guessing.
+- Address the user as the system does: German `du` (never `Sie`), French `vous`, Spanish `tú` (Spain), Portuguese `você` (Brazil). Menu items, buttons and labels take the infinitive or a plain noun, not an address.
+- An app's own term never uses the system's name for one of its places or features in that language. GrindFiles' desk is not the Desktop: `Arbeitstisch`, `table de travail`, `bancada`, never `Schreibtisch`, `bureau` or Portuguese `mesa` (Spanish `mesa` is fine: there the Desktop is `Escritorio`).
+- One term per idea in an app, the same in messages, help tags and Shortcuts phrases. Menu commands named in a sentence are quoted, with each language's quotes: “…” (en, es, pt), „…“ (de), « … » (fr), 「…」 (ja).
+- Never build sentences from pieces in code: counts use the catalog's plural variations, a list of names uses a localized separator, and text appended to a sentence carries its own leading space in languages that need one.
+- The same source text with two meanings gets two keys (GrindFiles' 移動 was both Move and Go).
+
 ## PWA rules
 
 The detailed rules for the Grind PWAs. The product rules above add storage, file format and design rules and list known gaps against these; they cannot loosen these rules (ask the owner first).

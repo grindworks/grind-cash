@@ -34,10 +34,10 @@ export default {
   'btn.collapse_all': 'Alle einklappen',
   'error.fatal': 'Anwendung konnte nicht gestartet werden',
   'error.fatal_desc':
-    'Erforderliche Dateien konnten nicht geladen werden.<br />Bitte überprüfen Sie Ihr Netzwerk und laden Sie die Seite neu.',
+    'Erforderliche Dateien konnten nicht geladen werden.<br />Bitte überprüfe dein Netzwerk und lade die Seite neu.',
   'btn.reload': 'Seite neu laden',
   'csv.title': 'CSV-Importeinstellungen',
-  'csv.desc': 'Weisen Sie CSV-Spalten den GrindCash-Feldern zu.',
+  'csv.desc': 'Weise CSV-Spalten den GrindCash-Feldern zu.',
   'csv.date': 'Datumsspalte',
   'csv.optional': '(Optional)',
   'csv.account': 'Kontospalte',
@@ -50,12 +50,12 @@ export default {
   'btn.cancel': 'Abbrechen',
   'btn.import': 'Importieren',
   'export.title': 'CSV-Export',
-  'export.desc': 'Wählen Sie das Format der Buchhaltungssoftware für die Ausgabe.',
+  'export.desc': 'Wähle das Format der Buchhaltungssoftware für die Ausgabe.',
   'export.format': 'Ausgabeformat',
   'btn.export': 'Exportieren',
   'dict_edit.title': 'Benutzerdefiniertes Wörterbuch bearbeiten',
   'dict_edit.desc':
-    'Registrieren und sortieren Sie häufig verwendete Konten.<br />Klicken Sie auf das Augensymbol, um sie in den Vorschlägen auszublenden.',
+    'Registriere und sortiere häufig verwendete Konten.<br />Klicke auf das Augensymbol, um sie in den Vorschlägen auszublenden.',
   'btn.show_all': 'Alle anzeigen',
   'btn.hide_all': 'Alle ausblenden',
   'placeholder.new_account': 'Neues Konto hinzufügen',
@@ -66,8 +66,8 @@ export default {
   'btn.ok': 'OK',
   'prompt.ios_install_btn': 'Zum Startbildschirm hinzufügen',
   'drop.title': '.cash-Datei hierher ziehen, um sie zu öffnen',
-  'drop.desc1': 'Sie können sie auch direkt überschreiben und speichern.',
-  'drop.desc2': '* Klicken Sie irgendwohin, um diesen Bildschirm zu schließen.',
+  'drop.desc1': 'Du kannst sie auch direkt überschreiben und speichern.',
+  'drop.desc2': '* Klicke irgendwohin, um diesen Bildschirm zu schließen.',
   'cmd.search': 'Befehlssuche',
   'cmd.placeholder': 'Befehl eingeben oder suchen...',
 
@@ -78,29 +78,29 @@ export default {
   'alert.restore_fail':
     '⚠️ Wiederherstellung fehlgeschlagen, da das vorherige Backup beschädigt ist.',
   'confirm.discard_changes':
-    'Sie haben ungespeicherte Änderungen. Verwerfen und andere Datei öffnen?',
+    'Du hast ungespeicherte Änderungen. Verwerfen und andere Datei öffnen?',
   'confirm.currency_round':
     'Beim Wechsel zu {0} werden {1} Beträge in diesem Block auf die Nachkommastellen von {0} gerundet. Ein Zurückwechseln stellt sie nicht wieder her. Fortfahren?',
   'confirm.pw_empty':
-    '⚠️ WARNUNG ⚠️\nPasswort ist leer.\nWenn Sie jetzt speichern, wird die Verschlüsselung aufgehoben und die Datei im Klartext gespeichert.\n\nSind Sie sicher, dass Sie die Verschlüsselung aufheben möchten?',
-  'alert.pw_empty_canceled': 'Speichern abgebrochen. Bitte legen Sie ein Passwort fest.',
+    '⚠️ WARNUNG ⚠️\nPasswort ist leer.\nWenn du jetzt speicherst, wird die Verschlüsselung aufgehoben und die Datei im Klartext gespeichert.\n\nBist du sicher, dass du die Verschlüsselung aufheben möchtest?',
+  'alert.pw_empty_canceled': 'Speichern abgebrochen. Bitte lege ein Passwort fest.',
   'alert.pw_mismatch': '❌ Passwörter stimmen nicht überein. Speichern abgebrochen.',
   'alert.pw_incorrect': '❌ Falsches Passwort oder die Datei ist beschädigt.',
   'alert.write_permission_fail':
-    'Schreibberechtigung konnte nicht eingeholt werden. Der Browser hat sie möglicherweise widerrufen.\n\nBitte versuchen Sie "Speichern unter".',
+    'Schreibberechtigung konnte nicht eingeholt werden. Der Browser hat sie möglicherweise widerrufen.\n\nVersuche es bitte mit „Speichern unter“.',
   'toast.saved_to': 'Daten unter "{0}" gespeichert',
   'toast.save_error':
-    'Fehler: Speichern fehlgeschlagen. Überprüfen Sie Speicherplatz und Berechtigungen.',
+    'Fehler: Speichern fehlgeschlagen. Überprüfe Speicherplatz und Berechtigungen.',
   'alert.multi_tab':
-    '⚠️ GrindCash ist bereits in einem anderen Tab oder Fenster geöffnet.\n\nUm Datenkonflikte zu vermeiden, bearbeiten Sie die Daten bitte nicht in diesem Tab.',
+    '⚠️ GrindCash ist bereits in einem anderen Tab oder Fenster geöffnet.\n\nUm Datenkonflikte zu vermeiden, bearbeite die Daten bitte nicht in diesem Tab.',
   'alert.http_desc':
-    '⚠️ SICHERHEITSWARNUNG ⚠️\n\nIn der aktuellen Zugriffsumgebung (HTTP) sind das Lesen/Schreiben von Dateien und die Verschlüsselung aufgrund von Sicherheitsbeschränkungen des Browsers blockiert.\n\nUm GrindCash normal auszuführen, laden Sie es in eine "HTTPS"-Umgebung hoch oder führen Sie es auf "localhost" aus.',
+    '⚠️ SICHERHEITSWARNUNG ⚠️\n\nIn der aktuellen Zugriffsumgebung (HTTP) sind das Lesen/Schreiben von Dateien und die Verschlüsselung aufgrund von Sicherheitsbeschränkungen des Browsers blockiert.\n\nUm GrindCash normal auszuführen, lade es in eine "HTTPS"-Umgebung hoch oder führe es auf "localhost" aus.',
   'error.http_required': 'Fehler: HTTPS-Umgebung oder localhost erforderlich',
 
   // templates
   'prompt.save_tpl_title': 'Diesen Block als Vorlage speichern.\nVorlagennamen eingeben:',
   'toast.tpl_saved':
-    '✅ Vorlage "{0}" gespeichert.\nSie können sie jederzeit über die Befehlspalette (Cmd+K) aufrufen.',
+    '✅ Vorlage "{0}" gespeichert.\nDu kannst sie jederzeit über die Befehlspalette (Cmd+K) aufrufen.',
   'confirm.delete_tpl': 'Vorlage "{0}" löschen?',
   'cmd.insert': '[Einfügen] {0}',
   'cmd.delete': '[Löschen] {0}',
@@ -148,8 +148,8 @@ export default {
   'dict_edit.delete_title': 'Vollständig löschen',
 
   // fiscal year start month change:
-  'prompt.fiscal_month': 'Geben Sie den Startmonat des Geschäftsjahres ein (1-12):',
-  'alert.invalid_fiscal_month': 'Bitte geben Sie eine Zahl zwischen 1 und 12 ein.',
+  'prompt.fiscal_month': 'Gib den Startmonat des Geschäftsjahres ein (1-12):',
+  'alert.invalid_fiscal_month': 'Bitte gib eine Zahl zwischen 1 und 12 ein.',
   'confirm.sort_by_date':
     'Einträge in diesem Block nach "älteste zuerst" sortieren?\n(Einträge mit demselben Datum behalten ihre ursprüngliche Reihenfolge bei)',
   'toast.prompt_copied': 'AI-Prompt kopiert',
@@ -158,8 +158,8 @@ export default {
   'toast.split_applied': 'Aufteilung angewendet: Brutto {0} & Gebühr {1}',
   'toast.split_added': 'Brutto ({0}) & {1} ({2}) hinzugefügt',
   'error.split_no_focus':
-    'Bitte klicken oder fokussieren Sie zuerst auf ein Betragsfeld, um die Gebührenaufteilung anzuwenden.',
-  'error.split_no_amount': 'Bitte geben Sie zuerst einen Betrag ein.',
+    'Klicke bitte zuerst auf ein Betragsfeld oder setze den Fokus darauf, um die Gebührenaufteilung anzuwenden.',
+  'error.split_no_amount': 'Bitte gib zuerst einen Betrag ein.',
   'error.split_invalid': 'Ungültiger Betragswert.',
   'error.split_usd_only':
     'Diese Gebührenvorlage verwendet eine feste USD-Gebühr und kann nicht auf {0}-Einträge angewendet werden.',
@@ -176,14 +176,14 @@ export default {
   'csv.preset': 'Voreingestellte Konfigurationen',
   'csv.preset_save': 'Konfiguration speichern',
   'csv.preset_default': '-- Spalten automatisch erkennen --',
-  'prompt.preset_name': 'Geben Sie einen Namen für dieses CSV-Preset ein (z. B. Amex, PayPal):',
+  'prompt.preset_name': 'Gib einen Namen für dieses CSV-Preset ein (z. B. Amex, PayPal):',
   'confirm.delete_preset': 'Preset "{0}" löschen?',
   'alert.preset_name_required': 'Name des Presets ist erforderlich.',
   'toast.preset_saved': 'Preset "{0}" erfolgreich gespeichert.',
   'toast.preset_deleted': 'Preset "{0}" gelöscht.',
   'confirm.delete_custom_account': '"{0}" vollständig aus dem Wörterbuch löschen?',
   'alert.invalid_amount_or_formula': 'Der eingegebene Betrag oder die Formel ist ungültig.',
-  'alert.invalid_date': 'Dieses Datum existiert nicht. Bitte überprüfen Sie den Kalender.',
+  'alert.invalid_date': 'Dieses Datum existiert nicht. Bitte überprüfe den Kalender.',
   'alert.invalid_date_format': 'Ungültiges Datumsformat (z. B. 31.12. oder 2026-12-31)',
   'toast.future_date': 'Es wurde ein zukünftiges Datum eingegeben.',
   'alert.csv_too_large':
@@ -192,25 +192,25 @@ export default {
     'Datei konnte nicht geladen werden. Die Datei ist möglicherweise beschädigt oder der Arbeitsspeicher reicht nicht aus.',
   'alert.memo_and_amount_required': '"Notiz" und "Betrag" sind erforderliche Spalten.',
   'alert.duplicate_columns_mapped':
-    'Dieselbe Spalte ist mehreren Feldern zugewiesen.\nBitte überprüfen Sie Ihre Spaltenzuordnungen.',
+    'Dieselbe Spalte ist mehreren Feldern zugewiesen.\nBitte überprüfe deine Spaltenzuordnungen.',
   'alert.too_many_import_rows':
-    '⚠️ Zu viele Datenzeilen ({0} Zeilen).\nUm das Einfrieren des Browsers zu verhindern, werden nur die ersten {1} Zeilen importiert.\nBitte teilen Sie die CSV-Datei auf und versuchen Sie es für den Rest erneut.',
+    '⚠️ Zu viele Datenzeilen ({0} Zeilen).\nUm das Einfrieren des Browsers zu verhindern, werden nur die ersten {1} Zeilen importiert.\nBitte teile die CSV-Datei auf und versuche es für den Rest erneut.',
   'alert.db_engine_starting':
-    'Datenbank-Engine wird gestartet. Bitte warten Sie einige Sekunden und versuchen Sie es erneut.',
+    'Datenbank-Engine wird gestartet. Bitte warte einige Sekunden und versuche es erneut.',
   'alert.file_too_large': 'Datei ist zu groß (Limit 50 MB). Die Datei ist möglicherweise ungültig.',
   'toast.file_loaded': 'Datei "{0}" geladen',
   'alert.file_load_fail': 'Datei konnte nicht geladen werden.',
   'alert.no_export_data': 'Keine Daten zum Exportieren.',
   'alert.unsupported_file_type':
-    'Nicht unterstützter Dateityp. Bitte ziehen Sie eine Datei vom Typ .cash, .grind oder .csv.',
+    'Nicht unterstützter Dateityp. Bitte ziehe eine Datei vom Typ .cash, .grind oder .csv.',
   'prompt.ai_template':
-    'Sie sind ein hervorragender Datenkonvertierungs-Assistent.\nAnalysieren Sie die "Beispiel-CSV einer unbekannten Buchhaltungssoftware", die ich Ihnen präsentieren werde, und nennen Sie mir die "Spaltenzuordnung", um sie in GrindCash (eine Cash-Management-App) zu importieren.\n\nDie vier von GrindCash für den Import benötigten Datenfelder sind:\n- Datum\n- Konto (Optional)\n- Notiz / Beschreibung\n- Betrag\n\nIch werde die Beispiel-CSV unten einfügen. Bitte analysieren Sie sie und sagen Sie mir, welche Spalte (1-basiert, von links) jedem der vier oben genannten Felder entspricht.\n\n[Fügen Sie hier Ihre Beispiel-CSV ein]',
+    'Du bist ein hervorragender Datenkonvertierungs-Assistent.\nAnalysiere die "Beispiel-CSV einer unbekannten Buchhaltungssoftware", die ich dir präsentieren werde, und nenne mir die "Spaltenzuordnung", um sie in GrindCash (eine Cash-Management-App) zu importieren.\n\nDie vier von GrindCash für den Import benötigten Datenfelder sind:\n- Datum\n- Konto (Optional)\n- Notiz / Beschreibung\n- Betrag\n\nIch werde die Beispiel-CSV unten einfügen. Bitte analysiere sie und sage mir, welche Spalte (1-basiert, von links) jedem der vier oben genannten Felder entspricht.\n\n[Füge hier deine Beispiel-CSV ein]',
   'markdown.title': '## Exportierte Daten (Markdown)\n\n',
 
   // password / security flow:
   'prompt.pw_backup': 'Backup-Daten sind verschlüsselt. Entschlüsselungspasswort eingeben:',
   'prompt.pw_new':
-    '🔒 Passwort festlegen (oder ändern).\nGeben Sie dasselbe Passwort zur Bestätigung erneut ein:',
+    '🔒 Passwort festlegen (oder ändern).\nGib dasselbe Passwort zur Bestätigung erneut ein:',
   'alert.cancel_startup_desc': 'Start wurde abgebrochen. Bitte neu laden.',
   'error.security_stop_desc': 'Aus Sicherheitsgründen gestoppt.<br>Bitte neu laden.',
 
@@ -223,17 +223,17 @@ export default {
   // welcome / empty state:
   'welcome.title': 'Willkommen bei GrindCash',
   'welcome.desc':
-    'Ziehen Sie eine .cash-Datei hierher oder<br>erstellen Sie Ihren ersten Block über das Eingabefeld oben.',
+    'Ziehe eine .cash-Datei hierher oder<br>erstelle deinen ersten Block über das Eingabefeld oben.',
   'welcome.new_block': 'Neuen Block erstellen',
   'welcome.import_csv': 'CSV importieren',
   'welcome.browser_ok': 'Empfohlener Browser (Chrome / Edge)',
   'welcome.fsa_enabled': 'Direktes Überschreiben von Dateien (File System API) ist aktiviert',
   'welcome.browser_warn': '⚠️ Empfohlener Browser: Chrome oder Edge',
   'welcome.fsa_disabled':
-    'Ihr aktueller Browser unterstützt das direkte Überschreiben von Dateien nicht. Jedes Speichern löst einen Download aus.',
+    'Dein aktueller Browser unterstützt das direkte Überschreiben von Dateien nicht. Jedes Speichern löst einen Download aus.',
   'filter_empty.title': 'Keine passenden Datensätze',
   'filter_empty.desc':
-    'Keine Daten für den ausgewählten Zeitraum (Filter) vorhanden.<br>Versuchen Sie, den Filter zu ändern und suchen Sie erneut.',
+    'Keine Daten für den ausgewählten Zeitraum (Filter) vorhanden.<br>Versuche, den Filter zu ändern, und suche erneut.',
   'filter_empty.show_all': 'Alle Zeiträume anzeigen',
   'alert.cell_too_long':
     'Zellenlänge überschreitet das Limit von 10.000 Zeichen. Die CSV-Datei ist möglicherweise ungültig.',
@@ -275,14 +275,14 @@ export default {
   'currency.base_title': 'Basiswährung für neue Blöcke',
   'alert.cannot_delete_locked':
     'Löschen nicht möglich. Dieser Block enthält bereits exportierte und gesperrte Datensätze.',
-  'prompt.ios_install': 'Installation: Tippen Sie auf Teilen und wählen Sie „Zum Home-Bildschirm“.',
+  'prompt.ios_install': 'Installation: Tippe auf „Teilen“ und wähle „Zum Home-Bildschirm“.',
   'confirm.mark_downloaded_saved':
     'Download gestartet. Wenn die Datei erfolgreich gespeichert wurde, ungespeicherte Änderungen-Anzeige löschen?',
 
-  'toast.item_needs_memo': 'Geben Sie eine Notiz ein, um den Eintrag hinzuzufügen.',
-  'toast.item_needs_amount': 'Geben Sie einen Betrag ein, um den Eintrag hinzuzufügen.',
+  'toast.item_needs_memo': 'Gib eine Notiz ein, um den Eintrag hinzuzufügen.',
+  'toast.item_needs_amount': 'Gib einen Betrag ein, um den Eintrag hinzuzufügen.',
   'toast.draft_paused':
-    'Die automatische Sicherung ist pausiert, bis Sie ein Passwort festlegen oder die Datei speichern.',
+    'Die automatische Sicherung ist pausiert, bis du ein Passwort festlegst oder die Datei speicherst.',
   'confirm.discard_draft':
     'Sicherung endgültig löschen?\n(Abbrechen behält sie bis zur nächsten Änderung)',
   'settlement.bank_account': 'Bank',
@@ -300,7 +300,8 @@ export default {
   'csv.preview_col': 'Spalte {0}',
   'aria.app_area': 'Bereich der Buchhaltungsanwendung',
   'aria.blocks': 'Transaktionsblöcke',
-  'error.wasm_blocked': 'WebAssembly ist deaktiviert oder wird von Ihrem Browser/Betriebssystem blockiert.<br>Wenn Sie den iOS-Sperrmodus verwenden, schließen Sie diese Website bitte aus.',
+  'error.wasm_blocked':
+    'WebAssembly ist deaktiviert oder wird von deinem Browser/Betriebssystem blockiert.<br>Wenn du den iOS-Sperrmodus verwendest, schließe diese Website bitte aus.',
   'placeholder.add_entry': 'Eintrag hinzufügen...',
   'placeholder.amount': 'Betrag (z. B. 150*1,08)',
   'tooltip.amount_math': 'Rechnen möglich: + - * / (z. B. 150 EUR * 1,08)',
@@ -324,7 +325,7 @@ export default {
   'toast.undone': 'Gelöschte Datensätze wiederhergestellt',
   'toast.undo_failed': 'Die gelöschten Datensätze konnten nicht wiederhergestellt werden.',
   'confirm.lock_exported':
-    'Die {0} exportierten Datensätze sperren?\nGesperrte Datensätze können erst nach dem Entsperren über die Befehlspalette bearbeitet werden.\n(Wählen Sie Abbrechen, wenn der Download fehlgeschlagen ist)',
+    'Die {0} exportierten Datensätze sperren?\nGesperrte Datensätze können erst nach dem Entsperren über die Befehlspalette bearbeitet werden.\n(Wähle „Abbrechen“, wenn der Download fehlgeschlagen ist)',
   'toast.exported_locked': '{0} Datensatz/Datensätze exportiert und gesperrt',
   'error.lock_failed': 'Die exportierten Datensätze konnten nicht gesperrt werden.',
   'alert.no_locked_records': 'Es gibt keine gesperrten Datensätze.',
@@ -344,5 +345,5 @@ export default {
   'title.remove_password': 'Passwort entfernen (die Datei wird unverschlüsselt gespeichert)',
   'confirm.delete_block': 'Diesen Block und seine {0} Position(en) löschen?',
   'confirm.restore_draft':
-    'Ungespeicherte Backup-Daten aus Ihrer letzten Sitzung wurden gefunden.\n\nWiederherstellen?',
+    'Ungespeicherte Backup-Daten aus deiner letzten Sitzung wurden gefunden.\n\nWiederherstellen?',
 };
