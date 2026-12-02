@@ -5,7 +5,7 @@ export default {
   'filename.unsaved': 'NoGuardado.cash',
   'btn.install': '↓ Instalar aplicación',
   'dict.select': 'Seleccionar diccionario',
-  'dict.select_title': 'Seleccione un diccionario para sugerencias automáticas',
+  'dict.select_title': 'Selecciona un diccionario para sugerencias automáticas',
   'dict.custom': 'Dict: Personalizado',
   'dict.none': 'Sugerencias: Apagado',
   'dict.general': 'Dict: Negocios generales',
@@ -33,7 +33,7 @@ export default {
   'btn.collapse_all': 'Contraer todo',
   'error.fatal': 'Error al iniciar la aplicación',
   'error.fatal_desc':
-    'No se pudieron cargar los archivos requeridos.<br />Por favor, compruebe su conexión y vuelva a cargar la página.',
+    'No se pudieron cargar los archivos requeridos.<br />Por favor, comprueba tu conexión y vuelve a cargar la página.',
   'btn.reload': 'Recargar página',
   'csv.title': 'Configuración de importación CSV',
   'csv.desc': 'Asignar columnas CSV a campos de GrindCash.',
@@ -49,56 +49,56 @@ export default {
   'btn.cancel': 'Cancelar',
   'btn.import': 'Importar',
   'export.title': 'Exportación CSV',
-  'export.desc': 'Seleccione el formato del software de contabilidad para exportar.',
+  'export.desc': 'Selecciona el formato del software de contabilidad para exportar.',
   'export.format': 'Formato de salida',
   'btn.export': 'Exportar',
   'dict_edit.title': 'Editar diccionario personalizado',
   'dict_edit.desc':
-    'Registre y reordene las cuentas de uso frecuente.<br />Haga clic en el icono del ojo para ocultar de las sugerencias.',
+    'Registra y reordena las cuentas de uso frecuente.<br />Haz clic en el icono del ojo para ocultarlas de las sugerencias.',
   'btn.show_all': 'Mostrar todo',
   'btn.hide_all': 'Ocultar todo',
   'placeholder.new_account': 'Añadir nueva cuenta',
   'btn.add': 'Añadir',
   'btn.save_close': 'Guardar y cerrar',
   'prompt.pw_title': 'Introducir contraseña',
-  'prompt.pw_desc': 'El archivo está cifrado. Introduzca la contraseña para descifrar:',
+  'prompt.pw_desc': 'El archivo está cifrado. Introduce la contraseña para descifrar:',
   'btn.ok': 'Aceptar',
   'prompt.ios_install_btn': 'Añadir a la pantalla de inicio',
-  'drop.title': 'Suelte el archivo .cash aquí para abrirlo',
-  'drop.desc1': 'También puede sobrescribir y guardar directamente.',
-  'drop.desc2': '* Haga clic en cualquier lugar para cerrar esta pantalla.',
+  'drop.title': 'Suelta el archivo .cash aquí para abrirlo',
+  'drop.desc1': 'También puedes sobrescribir y guardar directamente.',
+  'drop.desc2': '* Haz clic en cualquier lugar para cerrar esta pantalla.',
   'cmd.search': 'Búsqueda de comandos',
-  'cmd.placeholder': 'Escriba un comando o busque...',
+  'cmd.placeholder': 'Escribe un comando o busca...',
 
   // main.js inside strings:
   'toast.restored': 'Datos no guardados restaurados',
   'toast.saved': 'Los datos se han guardado',
   'toast.copied': 'Copiado al portapapeles',
   'alert.restore_fail': '⚠️ Error al restaurar porque la copia de seguridad anterior está dañada.',
-  'confirm.discard_changes': 'Tiene cambios sin guardar. ¿Descartarlos y abrir otro archivo?',
+  'confirm.discard_changes': 'Tienes cambios sin guardar. ¿Descartarlos y abrir otro archivo?',
   'confirm.currency_round':
     'Al cambiar a {0}, se redondearán {1} importe(s) de este bloque a los decimales de {0}. Volver a la moneda anterior no los restaurará. ¿Continuar?',
   'confirm.pw_empty':
-    '⚠️ ADVERTENCIA ⚠️\nLa contraseña está vacía.\nGuardar ahora eliminará el cifrado y guardará en texto plano.\n\n¿Está seguro de que desea eliminar el cifrado?',
-  'alert.pw_empty_canceled': 'Guardado cancelado. Por favor, establezca una contraseña.',
+    '⚠️ ADVERTENCIA ⚠️\nLa contraseña está vacía.\nGuardar ahora eliminará el cifrado y guardará en texto plano.\n\n¿Seguro que quieres eliminar el cifrado?',
+  'alert.pw_empty_canceled': 'Guardado cancelado. Por favor, establece una contraseña.',
   'alert.pw_mismatch': '❌ Las contraseñas no coinciden. Guardado cancelado.',
   'alert.pw_incorrect': '❌ Contraseña incorrecta o el archivo está dañado.',
   'alert.write_permission_fail':
-    'No se pudo obtener el permiso de escritura. El navegador puede haberlo revocado.\n\nPor favor, intente "Guardar como".',
+    'No se pudo obtener el permiso de escritura. El navegador puede haberlo revocado.\n\nPor favor, prueba con “Guardar como”.',
   'toast.saved_to': 'Datos guardados en "{0}"',
   'toast.save_error':
-    'Error: No se pudo guardar el archivo. Compruebe la capacidad del disco y los permisos.',
+    'Error: No se pudo guardar el archivo. Comprueba la capacidad del disco y los permisos.',
   'alert.multi_tab':
-    '⚠️ GrindCash ya está abierto en otra pestaña o ventana.\n\nPara evitar conflictos de datos, no edite en esta pestaña.',
+    '⚠️ GrindCash ya está abierto en otra pestaña o ventana.\n\nPara evitar conflictos de datos, no edites en esta pestaña.',
   'alert.http_desc':
-    '⚠️ ADVERTENCIA DE SEGURIDAD ⚠️\n\nEn el entorno de acceso actual (HTTP), la lectura/escritura de archivos y el cifrado están bloqueados por restricciones de seguridad del navegador.\n\nPara ejecutar GrindCash normalmente, cárguelo a un entorno "HTTPS" o ejecútelo en "localhost".',
+    '⚠️ ADVERTENCIA DE SEGURIDAD ⚠️\n\nEn el entorno de acceso actual (HTTP), la lectura/escritura de archivos y el cifrado están bloqueados por restricciones de seguridad del navegador.\n\nPara ejecutar GrindCash normalmente, cárgalo a un entorno "HTTPS" o ejecútalo en "localhost".',
   'error.http_required': 'Error: Se requiere un entorno HTTPS o localhost',
 
   // templates
   'prompt.save_tpl_title':
-    'Guardar este bloque como plantilla.\nIntroduzca el nombre de la plantilla:',
+    'Guardar este bloque como plantilla.\nIntroduce el nombre de la plantilla:',
   'toast.tpl_saved':
-    '✅ Plantilla "{0}" guardada.\nPuede llamarla en cualquier momento desde la paleta de comandos (Cmd+K).',
+    '✅ Plantilla "{0}" guardada.\nPuedes llamarla en cualquier momento desde la paleta de comandos (Cmd+K).',
   'confirm.delete_tpl': '¿Eliminar plantilla "{0}"?',
   'cmd.insert': '[Insertar] {0}',
   'cmd.delete': '[Eliminar] {0}',
@@ -138,7 +138,7 @@ export default {
   'error.import_fail': 'Ocurrió un error durante la importación.',
   'toast.filter_outside':
     'Período restablecido a "Todos" porque la fecha añadida estaba fuera del filtro actual.',
-  'tooltip.edit_date': 'Haga clic para editar la fecha (Soporta AAAA/MM/DD)',
+  'tooltip.edit_date': 'Haz clic para editar la fecha (Soporta AAAA/MM/DD)',
 
   // custom dict editor:
   'dict_edit.show': 'Mostrar',
@@ -146,8 +146,8 @@ export default {
   'dict_edit.delete_title': 'Eliminar completamente',
 
   // fiscal year start month change:
-  'prompt.fiscal_month': 'Introduzca el mes de inicio del año fiscal (1-12):',
-  'alert.invalid_fiscal_month': 'Por favor, introduzca un número entre 1 y 12.',
+  'prompt.fiscal_month': 'Introduce el mes de inicio del año fiscal (1-12):',
+  'alert.invalid_fiscal_month': 'Por favor, introduce un número entre 1 y 12.',
   'confirm.sort_by_date':
     '¿Ordenar los elementos de este bloque por "más antiguos primero"?\n(Los elementos con la misma fecha mantienen su orden original)',
   'toast.prompt_copied': 'Prompt de IA copiado',
@@ -156,8 +156,8 @@ export default {
   'toast.split_applied': 'División aplicada: Bruto {0} y Comisión {1}',
   'toast.split_added': 'Añadido Bruto ({0}) y {1} ({2})',
   'error.split_no_focus':
-    'Por favor, haga clic o enfoque en un campo de cantidad primero para aplicar la división de comisiones.',
-  'error.split_no_amount': 'Por favor, introduzca una cantidad primero.',
+    'Por favor, haz clic o enfoca primero un campo de cantidad para aplicar la división de comisiones.',
+  'error.split_no_amount': 'Por favor, introduce una cantidad primero.',
   'error.split_invalid': 'Valor de cantidad no válido.',
   'error.split_usd_only':
     'Esta plantilla de comisión usa una tarifa fija en USD y no se puede aplicar a registros en {0}.',
@@ -175,14 +175,14 @@ export default {
   'csv.preset_save': 'Guardar configuración',
   'csv.preset_default': '-- Detectar columnas automáticamente --',
   'prompt.preset_name':
-    'Introduzca un nombre para este ajuste preestablecido de CSV (ej. Amex, PayPal):',
+    'Introduce un nombre para este ajuste preestablecido de CSV (ej. Amex, PayPal):',
   'confirm.delete_preset': '¿Eliminar ajuste preestablecido "{0}"?',
   'alert.preset_name_required': 'El nombre del ajuste preestablecido es obligatorio.',
   'toast.preset_saved': 'Ajuste preestablecido "{0}" guardado correctamente.',
   'toast.preset_deleted': 'Ajuste preestablecido "{0}" eliminado.',
   'confirm.delete_custom_account': '¿Eliminar "{0}" del diccionario por completo?',
   'alert.invalid_amount_or_formula': 'La cantidad o fórmula introducida no es válida.',
-  'alert.invalid_date': 'Esta fecha no existe. Compruebe el calendario.',
+  'alert.invalid_date': 'Esta fecha no existe. Comprueba el calendario.',
   'alert.invalid_date_format': 'Formato de fecha no válido (ej. 31/12 o 2026-12-31)',
   'toast.future_date': 'Se ha introducido una fecha futura.',
   'alert.csv_too_large':
@@ -191,29 +191,29 @@ export default {
     'Error al cargar el archivo. El archivo puede estar dañado o la memoria es insuficiente.',
   'alert.memo_and_amount_required': 'Las columnas "Descripción" y "Cantidad" son obligatorias.',
   'alert.duplicate_columns_mapped':
-    'La misma columna está asignada a múltiples campos.\nPor favor, revise sus asignaciones de columnas.',
+    'La misma columna está asignada a múltiples campos.\nPor favor, revisa tus asignaciones de columnas.',
   'alert.too_many_import_rows':
-    '⚠️ Demasiadas filas de datos ({0} filas).\nPara evitar que el navegador se congele, solo se importarán las primeras {1} filas.\nPor favor, divida el archivo CSV e inténtelo de nuevo con el resto.',
+    '⚠️ Demasiadas filas de datos ({0} filas).\nPara evitar que el navegador se congele, solo se importarán las primeras {1} filas.\nPor favor, divide el archivo CSV e inténtalo de nuevo con el resto.',
   'alert.db_engine_starting':
-    'El motor de la base de datos se está iniciando. Por favor, espere unos segundos e inténtelo de nuevo.',
+    'El motor de la base de datos se está iniciando. Por favor, espera unos segundos e inténtalo de nuevo.',
   'alert.file_too_large':
     'El tamaño del archivo es demasiado grande (límite de 50 MB). El archivo puede no ser válido.',
   'toast.file_loaded': 'Archivo "{0}" cargado',
   'alert.file_load_fail': 'Error al cargar el archivo.',
   'alert.no_export_data': 'No hay datos para exportar.',
   'alert.unsupported_file_type':
-    'Tipo de archivo no soportado. Por favor, suelte un archivo de tipo .cash, .grind o .csv.',
+    'Tipo de archivo no soportado. Por favor, suelta un archivo de tipo .cash, .grind o .csv.',
   'prompt.ai_template':
     'Eres un excelente asistente de conversión de datos.\nAnaliza el "sample CSV de un software de contabilidad desconocido" que te presentaré, e indícame la "asignación de columnas" para importarlo a GrindCash (una aplicación de gestión de efectivo).\n\nLos cuatro campos de datos requeridos por GrindCash para la importación son:\n- Fecha\n- Cuenta (Opcional)\n- Descripción\n- Cantidad\n\nPegaré el sample CSV a continuación. Por favor, analízalo e indícame qué columna (indexada desde 1, desde la izquierda) corresponde a cada uno de los cuatro campos anteriores.\n\n[Pega tu sample CSV aquí]',
   'markdown.title': '## Datos exportados (Markdown)\n\n',
 
   // password / security flow:
   'prompt.pw_backup':
-    'Los datos de la copia de seguridad están cifrados. Introduzca la contraseña de descifrado:',
+    'Los datos de la copia de seguridad están cifrados. Introduce la contraseña de descifrado:',
   'prompt.pw_new':
-    '🔒 Establecer (o cambiar) contraseña.\nIntroduzca la misma contraseña de nuevo para confirmar:',
-  'alert.cancel_startup_desc': 'El inicio se canceló. Por favor, recargue.',
-  'error.security_stop_desc': 'Detenido por seguridad.<br>Por favor, recargue.',
+    '🔒 Establecer (o cambiar) contraseña.\nIntroduce la misma contraseña de nuevo para confirmar:',
+  'alert.cancel_startup_desc': 'El inicio se canceló. Por favor, recarga.',
+  'error.security_stop_desc': 'Detenido por seguridad.<br>Por favor, recarga.',
 
   // record / template:
   'confirm.delete_record': '¿Eliminar este registro?',
@@ -224,17 +224,17 @@ export default {
   // welcome / empty state:
   'welcome.title': 'Bienvenido a GrindCash',
   'welcome.desc':
-    'Arrastre y suelte un archivo .cash, o<br>cree su primer bloque desde el campo de entrada de arriba.',
+    'Arrastra y suelta un archivo .cash, o<br>crea tu primer bloque desde el campo de entrada de arriba.',
   'welcome.new_block': 'Crear nuevo bloque',
   'welcome.import_csv': 'Importar CSV',
   'welcome.browser_ok': 'Navegador recomendado (Chrome / Edge)',
   'welcome.fsa_enabled': 'La sobrescritura directa de archivos (File System API) está activada',
   'welcome.browser_warn': '⚠️ Navegador recomendado: Chrome o Edge',
   'welcome.fsa_disabled':
-    'Su navegador actual no admite la sobrescritura directa de archivos. Cada guardado iniciará una descarga.',
+    'Tu navegador actual no admite la sobrescritura directa de archivos. Cada guardado iniciará una descarga.',
   'filter_empty.title': 'Sin registros coincidentes',
   'filter_empty.desc':
-    'No existen datos para el período seleccionado (filtro).<br>Intente cambiar el filtro y busque de nuevo.',
+    'No existen datos para el período seleccionado (filtro).<br>Intenta cambiar el filtro y busca de nuevo.',
   'filter_empty.show_all': 'Mostrar todos los períodos',
   'alert.cell_too_long':
     'La longitud de la celda supera el límite de 10.000 caracteres. El archivo CSV puede no ser válido.',
@@ -275,16 +275,16 @@ export default {
   'currency.base_title': 'Moneda base para bloques nuevos',
   'alert.cannot_delete_locked':
     'No se puede eliminar. Este bloque contiene registros ya exportados y bloqueados.',
-  'prompt.ios_install': 'Para instalar: toca Compartir y elige «Añadir a pantalla de inicio».',
+  'prompt.ios_install': 'Para instalar: toca “Compartir” y elige “Añadir a pantalla de inicio”.',
   'confirm.mark_downloaded_saved':
     'Descarga iniciada. Si el archivo se guardó correctamente, ¿borrar el indicador de cambios sin guardar?',
 
-  'toast.item_needs_memo': 'Introduzca una descripción para añadir el registro.',
-  'toast.item_needs_amount': 'Introduzca un importe para añadir el registro.',
+  'toast.item_needs_memo': 'Introduce una descripción para añadir el registro.',
+  'toast.item_needs_amount': 'Introduce un importe para añadir el registro.',
   'toast.draft_paused':
-    'La copia de seguridad automática está en pausa hasta que establezca una contraseña o guarde el archivo.',
+    'La copia de seguridad automática está en pausa hasta que establezcas una contraseña o guardes el archivo.',
   'confirm.discard_draft':
-    '¿Eliminar la copia de seguridad definitivamente?\n(Cancelar la conserva hasta su próximo cambio)',
+    '¿Eliminar la copia de seguridad definitivamente?\n(“Cancelar” la conserva hasta tu próximo cambio)',
   'settlement.bank_account': 'Banco',
   'settlement.reconciliation': 'Conciliación',
   'alert.detected_date_format': '(Formato detectado: {0})',
@@ -300,7 +300,8 @@ export default {
   'csv.preview_col': 'Col. {0}',
   'aria.app_area': 'Área de la aplicación contable',
   'aria.blocks': 'Bloques de transacciones',
-  'error.wasm_blocked': 'WebAssembly está desactivado o bloqueado por tu navegador/SO.<br>Si usas el modo Aislamiento de iOS, excluye este sitio.',
+  'error.wasm_blocked':
+    'WebAssembly está desactivado o bloqueado por tu navegador/SO.<br>Si usas el modo Aislamiento de iOS, excluye este sitio.',
   'placeholder.add_entry': 'Añadir registro...',
   'placeholder.amount': 'Importe (p. ej. 150*1,08)',
   'tooltip.amount_math': 'Admite cálculos: + - * / (p. ej. 150 EUR * 1,08)',
@@ -324,7 +325,7 @@ export default {
   'toast.undone': 'Registros eliminados restaurados',
   'toast.undo_failed': 'No se pudieron restaurar los registros eliminados.',
   'confirm.lock_exported':
-    '¿Bloquear los {0} registro(s) exportado(s)?\nLos registros bloqueados no se pueden editar hasta desbloquearlos desde la paleta de comandos.\n(Elija Cancelar si la descarga falló)',
+    '¿Bloquear los {0} registro(s) exportado(s)?\nLos registros bloqueados no se pueden editar hasta desbloquearlos desde la paleta de comandos.\n(Elige “Cancelar” si la descarga falló)',
   'toast.exported_locked': '{0} registro(s) exportado(s) y bloqueado(s)',
   'error.lock_failed': 'No se pudieron bloquear los registros exportados.',
   'alert.no_locked_records': 'No hay registros bloqueados.',
@@ -344,5 +345,5 @@ export default {
   'title.remove_password': 'Quitar contraseña (el archivo se guardará sin cifrar)',
   'confirm.delete_block': '¿Eliminar este bloque y sus {0} elemento(s)?',
   'confirm.restore_draft':
-    'Se encontraron datos de copia de seguridad no guardados de su última sesión.\n\n¿Restaurarlos?',
+    'Se encontraron datos de copia de seguridad no guardados de tu última sesión.\n\n¿Restaurarlos?',
 };
