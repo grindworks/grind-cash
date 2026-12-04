@@ -138,7 +138,7 @@ async function changeAppLanguage(lang) {
   rebuildDictSelectOptions();
 
   if (fileHandle || isDirty) updateFileIndicators();
-  else document.title = window._t('app.title') + ' - Serverless Edition';
+  else document.title = window._t('app.title');
   applyShortcutHints();
 
   loadCustomDict();
