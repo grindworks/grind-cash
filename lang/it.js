@@ -1,5 +1,5 @@
 export default {
-  'app.title': 'GrindCash',
+  'app.title': 'Cash',
   'toc.filter': 'Filtra indice...',
   'title.current_file': 'File attualmente aperto',
   'filename.unsaved': 'NonSalvato.cash',
@@ -37,7 +37,7 @@ export default {
     'Impossibile caricare i file richiesti.<br />Verificare la connessione di rete e ricaricare la pagina.',
   'btn.reload': 'Ricarica pagina',
   'csv.title': 'Impostazioni di importazione CSV',
-  'csv.desc': 'Assegna le colonne CSV ai campi GrindCash.',
+  'csv.desc': 'Assegna le colonne CSV ai campi Cash.',
   'csv.date': 'Colonna data',
   'csv.optional': '(Opzionale)',
   'csv.account': 'Colonna conto',
@@ -91,9 +91,9 @@ export default {
   'toast.save_error':
     'Errore: Impossibile salvare il file. Controlla lo spazio su disco e le autorizzazioni.',
   'alert.multi_tab':
-    "⚠️ GrindCash è già aperto in un'altra scheda o finestra.\n\nPer evitare conflitti di dati, non modificare in questa scheda.",
+    "⚠️ Cash è già aperto in un'altra scheda o finestra.\n\nPer evitare conflitti di dati, non modificare in questa scheda.",
   'alert.http_desc':
-    '⚠️ AVVISO DI SICUREZZA ⚠️\n\nNell\'attuale ambiente di accesso (HTTP), la lettura/scrittura dei file e la crittografia sono bloccate dalle restrizioni di sicurezza del browser.\n\nPer eseguire GrindCash normalmente, caricalo su un ambiente "HTTPS" o eseguilo su "localhost".',
+    '⚠️ AVVISO DI SICUREZZA ⚠️\n\nNell\'attuale ambiente di accesso (HTTP), la lettura/scrittura dei file e la crittografia sono bloccate dalle restrizioni di sicurezza del browser.\n\nPer eseguire Cash normalmente, caricalo su un ambiente "HTTPS" o eseguilo su "localhost".',
   'error.http_required': 'Errore: È richiesto un ambiente HTTPS o localhost',
 
   // templates
@@ -204,7 +204,7 @@ export default {
   'alert.unsupported_file_type':
     'Tipo di file non supportato. Trascina un file di tipo .cash, .grind o .csv.',
   'prompt.ai_template':
-    'Sei un eccellente assistente per la conversione dei dati.\nAnalizza il "sample CSV di un software di contabilità sconosciuto" che ti presenterò e indicami la "mappatura delle colonne" per importarlo in GrindCash (un\'applicazione per la gestione della cassa).\n\nI quattro campi dati richiesti da GrindCash per l\'importazione sono:\n- Data\n- Conto (Opzionale)\n- Descrizione\n- Importo\n\nIncollerò il sample CSV qui sotto. Analizzalo e indicami quale colonna (indicizzata a partire da 1, da sinistra) corrisponde a ciascuno dei quattro campi sopra descritti.\n\n[Incolla qui il tuo sample CSV]',
+    'Sei un eccellente assistente per la conversione dei dati.\nAnalizza il "sample CSV di un software di contabilità sconosciuto" che ti presenterò e indicami la "mappatura delle colonne" per importarlo in Cash (un\'applicazione per la gestione della cassa).\n\nI quattro campi dati richiesti da Cash per l\'importazione sono:\n- Data\n- Conto (Opzionale)\n- Descrizione\n- Importo\n\nIncollerò il sample CSV qui sotto. Analizzalo e indicami quale colonna (indicizzata a partire da 1, da sinistra) corrisponde a ciascuno dei quattro campi sopra descritti.\n\n[Incolla qui il tuo sample CSV]',
   'markdown.title': '## Dati esportati (Markdown)\n\n',
 
   // password / security flow:
@@ -222,7 +222,7 @@ export default {
   'toast.downloaded': 'Scaricato "{0}"',
 
   // welcome / empty state:
-  'welcome.title': 'Benvenuto in GrindCash',
+  'welcome.title': 'Benvenuto in Cash',
   'welcome.desc':
     'Trascina e rilascia un file .cash, o<br>crea il tuo primo blocco dal campo di input qui sopra.',
   'welcome.new_block': 'Crea nuovo blocco',

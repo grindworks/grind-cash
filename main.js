@@ -436,7 +436,7 @@ function setDirty(state) {
 // File-name badge and tab title; the badge is not translated, so a language change keeps it
 function updateFileIndicators() {
   const fileName = fileHandle && fileHandle.name ? fileHandle.name : 'Unsaved.cash';
-  const titleBase = `${fileName} - GrindCash`;
+  const titleBase = `${fileName} - Cash`;
   document.title = isDirty ? `* ${titleBase}` : titleBase;
   const filenameBadge = document.getElementById('current-filename');
   if (filenameBadge) {
@@ -3516,9 +3516,9 @@ async function saveGrindFile(isSaveAs = false) {
         try {
           const todayStr = getTodayString().replace(/-/g, '');
           targetFileHandle = await window.showSaveFilePicker({
-            suggestedName: `GrindCash_${todayStr}.cash`,
+            suggestedName: `Cash_${todayStr}.cash`,
             types: [
-              { description: 'GrindCash Database', accept: { 'application/x-sqlite3': ['.cash'] } },
+              { description: 'Cash Database', accept: { 'application/x-sqlite3': ['.cash'] } },
             ],
           });
           fileHandle = targetFileHandle;
@@ -3530,7 +3530,7 @@ async function saveGrindFile(isSaveAs = false) {
         const fileName =
           targetFileHandle && targetFileHandle.name
             ? targetFileHandle.name
-            : `GrindCash_${getTodayString().replace(/-/g, '')}.cash`;
+            : `Cash_${getTodayString().replace(/-/g, '')}.cash`;
         triggerDownload(blob, fileName);
         showToast(
           window._t('toast.downloaded', fileName),
@@ -3732,7 +3732,7 @@ async function loadGrindFile() {
       const [handle] = await window.showOpenFilePicker({
         types: [
           {
-            description: 'GrindCash Database',
+            description: 'Cash Database',
             accept: { 'application/x-sqlite3': ['.cash', '.grind', '.sqlite'] },
           },
         ],
@@ -3920,7 +3920,7 @@ async function exportCSV(format = 'generic') {
   // Change filename based on format
   const formatName = format === 'xero' ? 'Xero' : format === 'qb' ? 'QuickBooks' : 'Generic';
 
-  triggerDownload(blob, `GrindCash_${formatName}_${dateSuffix}.csv`);
+  triggerDownload(blob, `Cash_${formatName}_${dateSuffix}.csv`);
 
   // The browser does not report whether the download succeeded, so ask before locking
   if (unexportedOnly) {

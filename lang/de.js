@@ -1,5 +1,5 @@
 export default {
-  'app.title': 'GrindCash',
+  'app.title': 'Cash',
   'toc.filter': 'Index filtern...',
   'title.current_file': 'Aktuell geöffnete Datei',
   'filename.unsaved': 'Ungespeichert.cash',
@@ -37,7 +37,7 @@ export default {
     'Erforderliche Dateien konnten nicht geladen werden.<br />Bitte überprüfe dein Netzwerk und lade die Seite neu.',
   'btn.reload': 'Seite neu laden',
   'csv.title': 'CSV-Importeinstellungen',
-  'csv.desc': 'Weise CSV-Spalten den GrindCash-Feldern zu.',
+  'csv.desc': 'Weise CSV-Spalten den Cash-Feldern zu.',
   'csv.date': 'Datumsspalte',
   'csv.optional': '(Optional)',
   'csv.account': 'Kontospalte',
@@ -92,9 +92,9 @@ export default {
   'toast.save_error':
     'Fehler: Speichern fehlgeschlagen. Überprüfe Speicherplatz und Berechtigungen.',
   'alert.multi_tab':
-    '⚠️ GrindCash ist bereits in einem anderen Tab oder Fenster geöffnet.\n\nUm Datenkonflikte zu vermeiden, bearbeite die Daten bitte nicht in diesem Tab.',
+    '⚠️ Cash ist bereits in einem anderen Tab oder Fenster geöffnet.\n\nUm Datenkonflikte zu vermeiden, bearbeite die Daten bitte nicht in diesem Tab.',
   'alert.http_desc':
-    '⚠️ SICHERHEITSWARNUNG ⚠️\n\nIn der aktuellen Zugriffsumgebung (HTTP) sind das Lesen/Schreiben von Dateien und die Verschlüsselung aufgrund von Sicherheitsbeschränkungen des Browsers blockiert.\n\nUm GrindCash normal auszuführen, lade es in eine "HTTPS"-Umgebung hoch oder führe es auf "localhost" aus.',
+    '⚠️ SICHERHEITSWARNUNG ⚠️\n\nIn der aktuellen Zugriffsumgebung (HTTP) sind das Lesen/Schreiben von Dateien und die Verschlüsselung aufgrund von Sicherheitsbeschränkungen des Browsers blockiert.\n\nUm Cash normal auszuführen, lade es in eine "HTTPS"-Umgebung hoch oder führe es auf "localhost" aus.',
   'error.http_required': 'Fehler: HTTPS-Umgebung oder localhost erforderlich',
 
   // templates
@@ -204,7 +204,7 @@ export default {
   'alert.unsupported_file_type':
     'Nicht unterstützter Dateityp. Bitte ziehe eine Datei vom Typ .cash, .grind oder .csv.',
   'prompt.ai_template':
-    'Du bist ein hervorragender Datenkonvertierungs-Assistent.\nAnalysiere die "Beispiel-CSV einer unbekannten Buchhaltungssoftware", die ich dir präsentieren werde, und nenne mir die "Spaltenzuordnung", um sie in GrindCash (eine Cash-Management-App) zu importieren.\n\nDie vier von GrindCash für den Import benötigten Datenfelder sind:\n- Datum\n- Konto (Optional)\n- Notiz / Beschreibung\n- Betrag\n\nIch werde die Beispiel-CSV unten einfügen. Bitte analysiere sie und sage mir, welche Spalte (1-basiert, von links) jedem der vier oben genannten Felder entspricht.\n\n[Füge hier deine Beispiel-CSV ein]',
+    'Du bist ein hervorragender Datenkonvertierungs-Assistent.\nAnalysiere die "Beispiel-CSV einer unbekannten Buchhaltungssoftware", die ich dir präsentieren werde, und nenne mir die "Spaltenzuordnung", um sie in Cash (eine Cash-Management-App) zu importieren.\n\nDie vier von Cash für den Import benötigten Datenfelder sind:\n- Datum\n- Konto (Optional)\n- Notiz / Beschreibung\n- Betrag\n\nIch werde die Beispiel-CSV unten einfügen. Bitte analysiere sie und sage mir, welche Spalte (1-basiert, von links) jedem der vier oben genannten Felder entspricht.\n\n[Füge hier deine Beispiel-CSV ein]',
   'markdown.title': '## Exportierte Daten (Markdown)\n\n',
 
   // password / security flow:
@@ -221,7 +221,7 @@ export default {
   'toast.downloaded': '"{0}" heruntergeladen',
 
   // welcome / empty state:
-  'welcome.title': 'Willkommen bei GrindCash',
+  'welcome.title': 'Willkommen bei Cash',
   'welcome.desc':
     'Ziehe eine .cash-Datei hierher oder<br>erstelle deinen ersten Block über das Eingabefeld oben.',
   'welcome.new_block': 'Neuen Block erstellen',

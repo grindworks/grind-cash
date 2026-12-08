@@ -1,5 +1,5 @@
 export default {
-  'app.title': 'GrindCash',
+  'app.title': 'Cash',
   'toc.filter': '目次を絞り込み...',
   'title.current_file': '現在開いているファイル',
   'filename.unsaved': 'Unsaved.cash',
@@ -36,7 +36,7 @@ export default {
     '必須ファイルが読み込めませんでした。<br />通信環境を確認し、ページを再読み込みしてください。',
   'btn.reload': 'ページを再読み込み',
   'csv.title': 'CSVインポート設定',
-  'csv.desc': 'CSVの各列をGrindCashのデータに割り当ててください。',
+  'csv.desc': 'CSVの各列をCashのデータに割り当ててください。',
   'csv.date': '日付の列',
   'csv.optional': '(任意)',
   'csv.account': '勘定科目の列',
@@ -89,9 +89,9 @@ export default {
   'toast.saved_to': 'データを "{0}" に保存しました',
   'toast.save_error': 'エラー: ファイルの保存に失敗しました。容量や権限を確認してください',
   'alert.multi_tab':
-    '⚠️ GrindCashは既に別のタブまたはウィンドウで開かれています。\n\nデータ競合（バックアップの巻き戻り）を防ぐため、このタブでの編集は行わないでください。',
+    '⚠️ Cashは既に別のタブまたはウィンドウで開かれています。\n\nデータ競合（バックアップの巻き戻り）を防ぐため、このタブでの編集は行わないでください。',
   'alert.http_desc':
-    '⚠️ セキュリティ警告 ⚠️\n\n現在のアクセス環境 (HTTP) では、ブラウザのセキュリティ制限によりファイルの読み書きや暗号化機能がブロックされます。\n\nGrindCashを正常に動作させるには、必ず「HTTPS」環境にアップロードするか、「localhost」で実行してください。',
+    '⚠️ セキュリティ警告 ⚠️\n\n現在のアクセス環境 (HTTP) では、ブラウザのセキュリティ制限によりファイルの読み書きや暗号化機能がブロックされます。\n\nCashを正常に動作させるには、必ず「HTTPS」環境にアップロードするか、「localhost」で実行してください。',
   'error.http_required': 'エラー: HTTPS環境またはlocalhostでの実行が必要です',
 
   // templates
@@ -200,7 +200,7 @@ export default {
   'alert.unsupported_file_type':
     'サポートされていないファイルです。.cash、.grind または .csv 形式のファイルをドロップしてください。',
   'prompt.ai_template':
-    'あなたは優秀なデータ変換アシスタントです。\n私から提示する『未知の会計ソフトのサンプルCSV』を解析し、GrindCash（お金管理アプリ）に取り込むための『列の割り当て（マッピング）』を教えてください。\n\nGrindCashがインポートで必要とするデータは以下の4つです：\n・日付\n・勘定科目 (任意)\n・摘要 または メモ\n・金額\n\n以下の枠内にサンプルCSVを貼り付けるので、上記の4つがそれぞれ「左から何列目」にあるかを解析して教えてください。\n\n[ここにサンプルCSVを貼り付けてください]',
+    'あなたは優秀なデータ変換アシスタントです。\n私から提示する『未知の会計ソフトのサンプルCSV』を解析し、Cash（お金管理アプリ）に取り込むための『列の割り当て（マッピング）』を教えてください。\n\nCashがインポートで必要とするデータは以下の4つです：\n・日付\n・勘定科目 (任意)\n・摘要 または メモ\n・金額\n\n以下の枠内にサンプルCSVを貼り付けるので、上記の4つがそれぞれ「左から何列目」にあるかを解析して教えてください。\n\n[ここにサンプルCSVを貼り付けてください]',
   'markdown.title': '## 出力データ (Markdown)\n\n',
 
   // password / security flow:
@@ -218,7 +218,7 @@ export default {
   'toast.downloaded': '"{0}" をダウンロードしました',
 
   // welcome / empty state:
-  'welcome.title': 'GrindCash へようこそ',
+  'welcome.title': 'Cash へようこそ',
   'welcome.desc':
     '.cash ファイルをドラッグ＆ドロップするか、<br>上の入力欄から最初のブロックを作成しましょう。',
   'welcome.new_block': '新しいブロックを作る',

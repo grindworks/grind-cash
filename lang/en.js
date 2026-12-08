@@ -1,5 +1,5 @@
 export default {
-  'app.title': 'GrindCash',
+  'app.title': 'Cash',
   'toc.filter': 'Filter index...',
   'title.current_file': 'Currently open file',
   'filename.unsaved': 'Unsaved.cash',
@@ -36,7 +36,7 @@ export default {
     'Required files could not be loaded.<br />Please check your network and reload the page.',
   'btn.reload': 'Reload Page',
   'csv.title': 'CSV Import Settings',
-  'csv.desc': 'Assign CSV columns to GrindCash fields.',
+  'csv.desc': 'Assign CSV columns to Cash fields.',
   'csv.date': 'Date Column',
   'csv.optional': '(Optional)',
   'csv.account': 'Account Column',
@@ -88,9 +88,9 @@ export default {
   'toast.saved_to': 'Saved data to "{0}"',
   'toast.save_error': 'Error: Failed to save file. Check disk capacity and permissions.',
   'alert.multi_tab':
-    '⚠️ GrindCash is already open in another tab or window.\n\nTo prevent data conflicts, please do not edit in this tab.',
+    '⚠️ Cash is already open in another tab or window.\n\nTo prevent data conflicts, please do not edit in this tab.',
   'alert.http_desc':
-    '⚠️ SECURITY WARNING ⚠️\n\nIn the current access environment (HTTP), file read/write and encryption are blocked by browser security restrictions.\n\nTo run GrindCash normally, upload to an "HTTPS" environment or run on "localhost".',
+    '⚠️ SECURITY WARNING ⚠️\n\nIn the current access environment (HTTP), file read/write and encryption are blocked by browser security restrictions.\n\nTo run Cash normally, upload to an "HTTPS" environment or run on "localhost".',
   'error.http_required': 'Error: HTTPS environment or localhost is required',
 
   // templates
@@ -198,7 +198,7 @@ export default {
   'alert.unsupported_file_type':
     'Unsupported file type. Please drop a file of type .cash, .grind, or .csv.',
   'prompt.ai_template':
-    'You are an excellent data conversion assistant.\nAnalyze the "sample CSV of an unknown accounting software" that I will present to you, and tell me the "column mapping" to import it into GrindCash (a cash management app).\n\nThe four data fields required by GrindCash for import are:\n- Date\n- Account (Optional)\n- Memo / Description\n- Amount\n\nI will paste the sample CSV below. Please analyze and tell me which column (1-indexed, from the left) corresponds to each of the four fields above.\n\n[Paste your sample CSV here]',
+    'You are an excellent data conversion assistant.\nAnalyze the "sample CSV of an unknown accounting software" that I will present to you, and tell me the "column mapping" to import it into Cash (a cash management app).\n\nThe four data fields required by Cash for import are:\n- Date\n- Account (Optional)\n- Memo / Description\n- Amount\n\nI will paste the sample CSV below. Please analyze and tell me which column (1-indexed, from the left) corresponds to each of the four fields above.\n\n[Paste your sample CSV here]',
   'markdown.title': '## Exported Data (Markdown)\n\n',
 
   // password / security flow:
@@ -214,7 +214,7 @@ export default {
   'toast.downloaded': 'Downloaded "{0}"',
 
   // welcome / empty state:
-  'welcome.title': 'Welcome to GrindCash',
+  'welcome.title': 'Welcome to Cash',
   'welcome.desc':
     'Drag & drop a .cash file, or<br>create your first block from the input field above.',
   'welcome.new_block': 'Create New Block',

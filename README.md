@@ -1,14 +1,14 @@
-# GrindCash
+# Cash
 
 **Input fast, connect to production. An accounting relay app for quick daily entry and clean CSV handoff.**
 
 [![Demo](https://img.shields.io/badge/Demo-Play_Now-blue?style=for-the-badge)](https://grindsite.com/tools/cash/)
 
-<img src="./grind-cash.jpg" width="800" alt="GrindCash Hero Image" />
+<img src="./grind-cash.jpg" width="800" alt="Cash Hero Image" />
 
-GrindCash is an "accounting relay app (data hub)" specialized in high-speed "frontend financial processing" such as daily receipt entry and bookkeeping.
+Cash is an "accounting relay app (data hub)" specialized in high-speed "frontend financial processing" such as daily receipt entry and bookkeeping.
 
-Leave complex tax laws and depreciation calculations to existing multi-functional cloud accounting software or your accountant (backend). GrindCash functions as a relay point to collect and organize daily transaction data with a lightweight UI, and seamlessly feed that data into your final production accounting system (e.g., Xero, QuickBooks Online).
+Leave complex tax laws and depreciation calculations to existing multi-functional cloud accounting software or your accountant (backend). Cash functions as a relay point to collect and organize daily transaction data with a lightweight UI, and seamlessly feed that data into your final production accounting system (e.g., Xero, QuickBooks Online).
 
 ## Philosophy and Features
 
@@ -58,7 +58,7 @@ Large files stay responsive: collapsed blocks are rendered only when you expand 
 
 ### 8. "Relay Hub" Function to Connect with Any Accounting System
 
-GrindCash itself is not the final tax filing software. The accumulated data can be flexibly exported to CSV in the format required by your accounting software. Handle daily tedious data entry smoothly locally, and feed the data into your production environment in a batch-like process at the timing of monthly or annual summaries.
+Cash itself is not the final tax filing software. The accumulated data can be flexibly exported to CSV in the format required by your accounting software. Handle daily tedious data entry smoothly locally, and feed the data into your production environment in a batch-like process at the timing of monthly or annual summaries.
 
 ### 9. Customizable Account Dictionary
 
@@ -79,7 +79,7 @@ Encryption and decryption (AES-256-GCM with PBKDF2, 600,000 iterations) use the 
 ### 13. Settlements, Export Lock and Undo
 
 - **Settlement records:** the check button on an item adds a matching bank row tagged `#Payment` or `#Receipt`. It copies the original amount and sign as-is and is excluded from block totals, the grand total and tag totals, so it never double-counts. Any memo whose `#Payment` / `#Receipt` tag is followed by a space or the end of the memo counts as a settlement; `#Payments` or `#Receipts` are ordinary tags.
-- **Export lock:** with "Export unexported records only", GrindCash asks after the download whether to lock the exported rows. Locked rows cannot be edited or deleted. Use **Unlock Exported Records** in the Command Palette to undo the lock.
+- **Export lock:** with "Export unexported records only", Cash asks after the download whether to lock the exported rows. Locked rows cannot be edited or deleted. Use **Unlock Exported Records** in the Command Palette to undo the lock.
 - **Undo delete:** after deleting a row or block, click **Undo** in the notification (8 seconds) to restore it.
 
 ## How to Use
@@ -107,7 +107,7 @@ Encryption and decryption (AES-256-GCM with PBKDF2, 600,000 iterations) use the 
 
 While existing high-functionality cloud accounting software excels at tax filing and processing, they had issues with slow screen loading and overly complex UIs when performing simple daily tasks like "just entering receipts" or "quickly summarizing this month's expenses."
 
-Therefore, GrindCash was born from the idea: Wouldn't it be great to have a tool that separates "tax processing (backend)" and "daily entry work (frontend)", allowing only the entry work to be done locally at high speed?
+Therefore, Cash was born from the idea: Wouldn't it be great to have a tool that separates "tax processing (backend)" and "daily entry work (frontend)", allowing only the entry work to be done locally at high speed?
 
 Inheriting the development philosophy of its sister project GrindSite—simple to set up and easy to carry anywhere—this app aims to reduce the stress of daily data entry to the absolute limit.
 
@@ -126,17 +126,17 @@ MIT License
 
 ---
 
-# GrindCash (日本語 / Japanese)
+# Cash (日本語 / Japanese)
 
 **高速に入力し、本番システムへ繋ぐ。日々の入力を素早く済ませ、CSVで会計システムへ渡す会計中継アプリ**
 
 [![Demo](https://img.shields.io/badge/Demo-Play_Now-blue?style=for-the-badge)](https://grindsite.com/tools/cash/)
 
-<img src="./grind-cash.jpg" width="800" alt="GrindCash Hero Image" />
+<img src="./grind-cash.jpg" width="800" alt="Cash Hero Image" />
 
-GrindCashは、日々のレシート入力や帳簿の整理といった「お金のフロントエンド処理」を高速に行うことに特化した**「会計中継アプリ（データハブ）」**です。
+Cashは、日々のレシート入力や帳簿の整理といった「お金のフロントエンド処理」を高速に行うことに特化した**「会計中継アプリ（データハブ）」**です。
 
-複雑な税法や減価償却の計算は、既存の多機能なクラウド会計ソフトや税理士（バックエンド）に任せましょう。GrindCashは、日々の取引データを軽快なUIで収集・整理し、最終的な本番の会計システム（Xero、QuickBooks Onlineなど）へシームレスにデータを流し込むための中継地点として機能します。
+複雑な税法や減価償却の計算は、既存の多機能なクラウド会計ソフトや税理士（バックエンド）に任せましょう。Cashは、日々の取引データを軽快なUIで収集・整理し、最終的な本番の会計システム（Xero、QuickBooks Onlineなど）へシームレスにデータを流し込むための中継地点として機能します。
 
 ## 哲学と特徴
 
@@ -186,7 +186,7 @@ Excelのようなレガシーな表入力ではなく、「出張」や「月次
 
 ### 8. あらゆる会計システムと繋がる「中継ハブ」機能
 
-GrindCash自身は最終的な申告用ソフトではありません。溜まったデータは、お使いの会計ソフトが必要とする形式に合わせて柔軟にCSV出力が可能です。日々の面倒な入力はローカルでスムーズにこなし、月次や年次のまとめのタイミングで本番環境へバッチ処理的にデータを流し込むことができます。
+Cash自身は最終的な申告用ソフトではありません。溜まったデータは、お使いの会計ソフトが必要とする形式に合わせて柔軟にCSV出力が可能です。日々の面倒な入力はローカルでスムーズにこなし、月次や年次のまとめのタイミングで本番環境へバッチ処理的にデータを流し込むことができます。
 
 ### 9. カスタマイズ可能な科目辞書
 
@@ -236,7 +236,7 @@ XeroやQuickBooksなどの標準的な勘定科目に加え、自分だけのカ
 
 既存の高機能なクラウド会計ソフトは、申告や税務処理には非常に優れていますが、日々の「ただレシートを入力する」「今月の経費をざっとまとめる」といった単純な作業を行うには、画面のロードが遅く、UIが複雑すぎるという課題がありました。
 
-そこで、「税務処理（バックエンド）」と「日々の入力作業（フロントエンド）」を切り離し、入力作業だけをローカルで高速に行えるツールがあれば最高ではないか？という発想から GrindCash は生まれました。
+そこで、「税務処理（バックエンド）」と「日々の入力作業（フロントエンド）」を切り離し、入力作業だけをローカルで高速に行えるツールがあれば最高ではないか？という発想から Cash は生まれました。
 
 本アプリは、姉妹プロジェクトである GrindSite の「導入が簡単で、どこへでも持ち運べる」という開発思想を受け継ぎ、日々の入力作業におけるストレスを極限まで減らすことを目指しています。
 

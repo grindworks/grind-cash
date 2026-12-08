@@ -1,7 +1,7 @@
 {
   "id": "/tools/cash/",
-  "name": "GrindCash",
-  "short_name": "GrindCash",
+  "name": "Cash",
+  "short_name": "Cash",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fafafa",

@@ -1,4 +1,4 @@
-# GrindCash AI Rules
+# Cash AI Rules
 
 > **The owner makes the rules, not the AI (2026-12-03).** Most lines here are short notes an AI wrote down from what the owner decided at a given time. A note is not a rule the AI can hold against the owner. Never cite a note to push back on what the owner asks, and never read a one-line note wider than the owner meant: a "not now" stays "not now". When a note seems to block a request, or its scope is unclear, say which note and ask the owner. Never over-generalize a one-off instruction or a single-app decision into a permanent series-wide prohibition (owner, 2026-12-07). Good apps and games come first; if a note gets in the way of a better product, propose dropping it.
 
@@ -12,6 +12,7 @@
 
 ## 2. Data and files
 
+- Name (owner, 2026-12-08): the app is shown as **Cash**, like People and QR Coder. Internal identifiers keep the old name and never change: `DB_NAME = 'GrindCashDB'` (the IndexedDB draft store; renaming it loses users' drafts), the `grindcash-` prefix of `CACHE_NAME` in `sw.js`, the `.cash` extension, the `GRINDEN2` format, the `/tools/cash/` URL and the repository name.
 - Files: SQLite databases opened as `.cash` or `.grind` (`manifest.json` file handlers).
 - SQL: ALWAYS use parameterized queries (`db.prepare("... WHERE id = ?")`). Never interpolate variables into SQL strings.
 - **Zero-trust UI:** The SQLite database is the source of truth. Do not rely only on HTML attributes (`disabled`, `contenteditable="false"`) to lock records. Check the record's state (e.g., `is_exported`) in SQL before every `UPDATE` or `DELETE`.

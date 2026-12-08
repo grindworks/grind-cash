@@ -1,4 +1,4 @@
-# GrindCash - Fast Entry Accounting Hub
+# Cash - Fast Entry Accounting Hub
 
 > Enter cash and accounting records fast in your browser, then hand clean CSVs to your accounting software. No SaaS subscription.
 
@@ -25,7 +25,7 @@
 All transaction records, templates, and settings are saved locally inside your browser's sandboxed Storage (or directly to your local file system if you open/save a `.cash` file). There is no back-end server or cloud synchronization.
 
 ### What happens if I lose my password?
-Because encryption uses AES-256-GCM with a password-derived key, GrindCash cannot recover data without the password. Weak passwords can still be attacked offline; use a strong password. There is no password-reset path because the app never holds your files.
+Because encryption uses AES-256-GCM with a password-derived key, Cash cannot recover data without the password. Weak passwords can still be attacked offline; use a strong password. There is no password-reset path because the app never holds your files.
 
 ### Privacy posture
-GrindCash does not collect analytics or upload financial data. Your data stays in your own file. GDPR and similar laws depend on how you deploy and use the app; the offline design minimizes third-party processing by default.
+Cash does not collect analytics or upload financial data. Your data stays in your own file. GDPR and similar laws depend on how you deploy and use the app; the offline design minimizes third-party processing by default.
