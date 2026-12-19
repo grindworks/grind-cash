@@ -2725,7 +2725,7 @@ function generateBlockFormHtml(blockId, defaultDate, defaultAccount) {
   const baseCurrency =
     typeof getDbSetting === 'function' ? getDbSetting('baseCurrency', 'USD') : 'USD';
   return `
-    <form id="block-form-${blockId}" data-action="addItem" data-id="${blockId}" class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 px-3 py-2 -mx-3 rounded-md transition-all focus-within:bg-slate-50 focus-within:ring-1 focus-within:ring-slate-200">
+    <form id="block-form-${blockId}" data-action="addItem" data-id="${blockId}" class="flex flex-wrap md:flex-nowrap items-center gap-2 sm:gap-3 px-3 py-2 -mx-3 rounded-md transition-all focus-within:bg-slate-50 focus-within:ring-1 focus-within:ring-slate-200">
       <span class="text-primary text-xl leading-none font-light hidden sm:inline">+</span>
       <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
         <button type="submit" class="text-primary bg-primary/10 hover:bg-primary/20 rounded-full w-8 h-8 flex items-center justify-center text-xl leading-none font-light sm:hidden transition-colors outline-none focus:ring-2 focus:ring-primary/50 shrink-0">+</button>
@@ -2736,7 +2736,7 @@ function generateBlockFormHtml(blockId, defaultDate, defaultAccount) {
         </div>
         <input type="text" placeholder="${escapeHtml(window._t('placeholder.account'))}" aria-label="${escapeHtml(window._t('placeholder.account'))}" data-i18n-placeholder="placeholder.account" data-i18n-aria-label="placeholder.account" value="${escapeHtml(defaultAccount)}" spellcheck="false" autocomplete="off" list="account-suggestions" data-action-input="setDirty" data-action-focus="select" data-action-keydown="focusNextMemo" class="item-account bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 p-0 text-slate-600 placeholder-slate-400 w-20 shrink-0 text-sm outline-none text-center" style="min-width: 60px;">
       </div>
-      <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto sm:flex-1 pl-6 sm:pl-0 mt-2 sm:mt-0">
+      <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto md:flex-1 pl-6 md:pl-0 mt-2 sm:mt-0">
         <input type="text" placeholder="${escapeHtml(window._t('placeholder.add_entry'))}" aria-label="${escapeHtml(window._t('placeholder.add_entry'))}" data-i18n-placeholder="placeholder.add_entry" data-i18n-aria-label="placeholder.add_entry" list="memo-suggestions" data-action-input="setDirty" data-action-blur="autoSuggestAccount" data-action-focus="scrollIntoView" data-action-keydown="focusNextAmount" class="item-memo bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 px-1 rounded-sm p-0 text-slate-900 placeholder-slate-400 flex-1 text-sm font-medium outline-none min-w-[100px]">
         <input type="text" inputmode="decimal" placeholder="${escapeHtml(window._t('placeholder.amount'))}" aria-label="${escapeHtml(window._t('placeholder.amount'))}" data-i18n-placeholder="placeholder.amount" data-i18n-aria-label="placeholder.amount" spellcheck="false" autocomplete="off" title="${escapeHtml(window._t('tooltip.amount_math'))}" data-i18n-title="tooltip.amount_math" class="item-amount bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 px-1 rounded-sm p-0 text-right tabular-nums tracking-tight text-slate-900 placeholder-slate-400 w-24 sm:w-32 shrink-0 text-sm outline-none" style="min-width: 104px;" data-action-input="setDirty" data-action-focus="scrollIntoView" data-action-keydown="submitOnTab">
       </div>
@@ -2890,7 +2890,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
 
             const dateEditable = isLocked ? 'false' : 'true';
             let dateClasses =
-              'text-xs font-mono mr-1 sm:mr-3 border px-1.5 py-0.5 rounded outline-none focus:ring-2 cursor-text transition-colors';
+              'text-xs font-mono mr-1 md:mr-3 border px-1.5 py-0.5 rounded outline-none focus:ring-2 cursor-text transition-colors';
 
             if (isLocked) {
               dateClasses +=
@@ -2931,10 +2931,10 @@ function updateOrCreateBlockElement(block, existingEl = null) {
           ? 'text-slate-400 bg-slate-50 border-slate-100 cursor-not-allowed opacity-70'
           : 'text-slate-500 bg-slate-100 border-slate-200 hover:bg-slate-200 focus:bg-slate-200';
 
-        const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-1 sm:mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer transition-colors w-[62px] sm:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
+        const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-1 md:mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer transition-colors w-[62px] md:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
 
         const accPlaceholder = escapeHtml(window._t('placeholder.account'));
-        let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1 sm:px-1.5 py-0.5 rounded mr-1 sm:mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-text transition-colors w-[52px] sm:w-[100px] max-sm:grow max-sm:max-w-24 shrink-0 text-left placeholder-primary/40 border ${accClasses}">`;
+        let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1 sm:px-1.5 py-0.5 rounded mr-1 md:mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-text transition-colors w-[52px] sm:w-[76px] md:w-[100px] max-sm:grow max-sm:max-w-24 shrink-0 text-left placeholder-primary/40 border ${accClasses}">`;
 
         let actionButtonsHtml = '';
         const lockedTitle = escapeHtml(window._t('label.exported_locked'));
@@ -2962,14 +2962,14 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         const amountDisabled = isLocked ? 'disabled' : '';
 
         return `
-      <div class="flex max-sm:flex-wrap max-sm:gap-y-2 justify-between items-center px-4 sm:px-8 py-3 sm:py-3.5 border-b border-slate-50 group/item transition-colors ${isLocked ? 'bg-slate-100/30 opacity-75' : isCollection ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'}">
+      <div class="flex max-sm:flex-wrap max-sm:gap-y-2 justify-between items-center px-4 md:px-8 py-3 sm:py-3.5 border-b border-slate-50 group/item transition-colors ${isLocked ? 'bg-slate-100/30 opacity-75' : isCollection ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'}">
         <div class="flex max-sm:contents items-center flex-1 min-w-0">
           ${dateDisp}
           ${accountDisp}
           ${taxDisp}
           <span data-id="${item.id}" data-empty="✎ ${escapeHtml(emptyMemoText)}" data-field="memo" contenteditable="${memoEditable}" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-500' : 'text-slate-900'} font-medium truncate max-sm:-order-2 max-sm:grow max-sm:basis-[calc(100%-7.25rem)] max-sm:pl-0 outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors empty:inline-block empty:min-w-12 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-xs empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${memoEmptyClass}">${formatMemoHtml(item.memo)}</span>
         </div>
-        <div class="flex max-sm:contents items-center sm:space-x-4 sm:ml-auto shrink-0">
+        <div class="flex max-sm:contents items-center sm:space-x-2 md:space-x-4 sm:ml-auto shrink-0">
           <input type="text" data-id="${item.id}" data-field="amount" inputmode="decimal" placeholder="0" title="${isLocked ? lockedTitle : escapeHtml(window._t('tooltip.amount_math'))}" value="${item.amount !== null && item.amount !== '' && item.amount !== undefined ? formatCurrency(item.amount, block.currency || 'USD') : ''}" ${amountDisabled} data-action-input="setDirty" data-action-focus="select" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="bg-transparent border-0 p-0 font-medium tabular-nums tracking-tight ${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-400' : 'text-slate-900'} text-right outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors max-sm:-order-1 max-sm:pr-0 w-28">
           ${actionButtonsHtml}
         </div>
