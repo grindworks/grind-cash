@@ -954,7 +954,7 @@ async function initSQLite() {
         db.exec('SELECT count(*) FROM sqlite_master');
         migrateDatabase();
         setDirty(true);
-        showToast(window._t('toast.restored'), '<span class="text-orange-400">↺</span>');
+        showToast(window._t('toast.restored'), '<span class="text-amber-400">↺</span>');
       } catch (dbError) {
         console.error('Draft restore failed', dbError);
         await appAlert(window._t('alert.restore_fail'));
@@ -998,7 +998,7 @@ async function initSQLite() {
         );
       `);
       migrateDatabase();
-      showToast(window._t('toast.sqlite_loaded'), '<span class="text-green-400">●</span>');
+      showToast(window._t('toast.sqlite_loaded'), '<span class="text-emerald-400">●</span>');
     }
 
     loadSettingsFromDb();
@@ -1314,7 +1314,7 @@ async function addItem(
     if (document.getElementById('period-filter')) {
       document.getElementById('period-filter').value = 'all';
     }
-    showToast(window._t('toast.filter_outside'), '<span class="text-blue-400">👀</span>');
+    showToast(window._t('toast.filter_outside'), '<span class="text-primary-100">👀</span>');
   }
 
   renderData(parentId);
@@ -1441,8 +1441,8 @@ async function autoSuggestAccount(memoInput) {
       const account = stmt.get()[0];
       if (account) {
         accountInput.value = account;
-        accountInput.classList.add('!bg-purple-100', '!text-purple-700', 'transition-colors');
-        setTimeout(() => accountInput.classList.remove('!bg-purple-100', '!text-purple-700'), 1000);
+        accountInput.classList.add('!bg-primary-100', '!text-primary-hover', 'transition-colors');
+        setTimeout(() => accountInput.classList.remove('!bg-primary-100', '!text-primary-hover'), 1000);
       }
     }
   } catch (e) {
@@ -2329,10 +2329,10 @@ function setMultiMonthFilter(monthArray, btn = null) {
 
   const isFiscalYearActive = document
     .getElementById('fiscal-year-btn')
-    ?.classList.contains('!bg-purple-600');
+    ?.classList.contains('!bg-primary');
   const isPrevFiscalYearActive = document
     .getElementById('prev-fiscal-year-btn')
-    ?.classList.contains('!bg-purple-600');
+    ?.classList.contains('!bg-primary');
   const startMonth = parseInt(getDbSetting('fiscalMonth', '1'), 10);
   let targetMonths = [];
 
@@ -2390,10 +2390,10 @@ async function changeFiscalMonth() {
       updateFiscalYearButton();
       const isFiscalActive = document
         .getElementById('fiscal-year-btn')
-        ?.classList.contains('!bg-purple-600');
+        ?.classList.contains('!bg-primary');
       const isPrevFiscalActive = document
         .getElementById('prev-fiscal-year-btn')
-        ?.classList.contains('!bg-purple-600');
+        ?.classList.contains('!bg-primary');
       if (isFiscalActive) {
         setFiscalYearFilter();
       } else if (isPrevFiscalActive) {
@@ -2598,7 +2598,7 @@ function renderData(focusBlockId = null) {
              <p class="font-bold flex items-center gap-1"><svg aria-hidden="true" class="w-3.5 h-3.5"><use href="#icon-sparkles"></use></svg> ${window._t('welcome.browser_ok')}</p>
              <p class="opacity-80">${window._t('welcome.fsa_enabled')}</p>
            </div>`
-        : `<div class="mt-8 flex flex-col items-center gap-1.5 text-[11px] text-orange-600 bg-orange-50 px-4 py-2.5 rounded-xl border border-orange-200">
+        : `<div class="mt-8 flex flex-col items-center gap-1.5 text-[11px] text-amber-700 bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-200">
              <p class="font-bold flex items-center gap-1 text-xs">${window._t('welcome.browser_warn')}</p>
              <p class="opacity-90 max-w-[260px] leading-relaxed">${window._t('welcome.fsa_disabled')}</p>
            </div>`;
@@ -2608,7 +2608,7 @@ function renderData(focusBlockId = null) {
            <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-slate-50 via-transparent to-slate-50 opacity-80"></div>
            <div class="relative z-10 flex flex-col items-center">
               <div class="relative flex items-center justify-center mb-6">
-                <div class="relative w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center border border-blue-200">
+                <div class="relative w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center border border-primary/25">
                   <svg aria-hidden="true" class="w-8 h-8 text-primary"><use href="#icon-cash"></use></svg>
                 </div>
               </div>
@@ -2618,7 +2618,7 @@ function renderData(focusBlockId = null) {
                 <button data-action="focusNewBlockMemo" class="bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-full text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-2">
                   <span class="text-lg font-light leading-none mb-0.5">+</span> ${window._t('welcome.new_block')}
                 </button>
-                <button data-action="triggerCsvInputClick" class="bg-white hover:bg-primary-50 text-blue-700 border border-blue-200 px-6 py-3 rounded-full text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-2">
+                <button data-action="triggerCsvInputClick" class="bg-white hover:bg-primary-50 text-primary-hover border border-primary/25 px-6 py-3 rounded-full text-sm font-bold shadow-sm transition-all active:scale-95 flex items-center gap-2">
                   <svg aria-hidden="true" class="w-4 h-4"><use href="#icon-import"></use></svg> ${window._t('welcome.import_csv')}
                 </button>
               </div>
@@ -2805,7 +2805,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
     if (validDiffs.length > 0) {
       const minDiff = validDiffs.reduce((min, curr) => Math.min(min, curr), Infinity);
       if (minDiff === 1) {
-        blockBadgeHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 ml-2 shrink-0 select-none" title="${escapeHtml(window._t('badge.prior_title'))}">${escapeHtml(window._t('badge.prior'))}</span>`;
+        blockBadgeHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 ml-2 shrink-0 select-none" title="${escapeHtml(window._t('badge.prior_title'))}">${escapeHtml(window._t('badge.prior'))}</span>`;
       } else if (minDiff >= 2) {
         blockBadgeHtml = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 ml-2 shrink-0 select-none" title="${escapeHtml(window._t('badge.older_title'))}">${escapeHtml(window._t('badge.older'))}</span>`;
       }
@@ -2822,7 +2822,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         <svg aria-hidden="true" id="block-icon-${block.id}" class="w-5 h-5 text-slate-400 transition-transform duration-200" style="transform: ${iconRotation};"><use href="#icon-chevron-down"></use></svg>
         <h2 data-id="${block.id}" data-empty="✎ ${escapeHtml(untitledText)}" data-field="memo" contenteditable="true" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-stop-propagation="true" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="select-text text-xl font-extrabold text-slate-900 tracking-tight outline-none focus:bg-white focus:ring-2 focus:ring-primary/30 px-1 rounded cursor-text truncate transition-colors empty:inline-block empty:min-w-20 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-sm empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${blockTitleEmptyClass}">${formatMemoHtml(block.memo)}</h2>
 
-        <select data-id="${block.id}" data-field="currency" data-action-change="updateRecord" data-stop-propagation="true" class="text-xs px-2 py-1 rounded bg-white border border-slate-200 text-slate-500 outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ml-2 shadow-sm font-bold">
+        <select data-id="${block.id}" data-field="currency" data-action-change="updateRecord" data-stop-propagation="true" class="text-xs px-2 py-1 rounded bg-white border border-slate-200 text-slate-500 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer ml-2 shadow-sm font-bold">
           ${getCurrencyOptionsHtml(block.currency)}
         </select>
 
@@ -2883,7 +2883,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
 
             const diff = currentFiscalYear - itemFiscalYear;
             if (diff === 1) {
-              badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.prior_title'))}">${escapeHtml(window._t('badge.prior'))}</span>`;
+              badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.prior_title'))}">${escapeHtml(window._t('badge.prior'))}</span>`;
             } else if (diff >= 2) {
               badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.older_title'))}">${escapeHtml(window._t('badge.older'))}</span>`;
             }
@@ -2901,7 +2901,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
             } else {
               dateClasses += isCollection
                 ? ' text-slate-400 bg-transparent border-transparent hover:bg-slate-100'
-                : ' text-slate-500 bg-slate-100 border-slate-200 focus:ring-blue-200 hover:bg-slate-200';
+                : ' text-slate-500 bg-slate-100 border-slate-200 focus:ring-primary/25 hover:bg-slate-200';
             }
 
             const currentAppLang = (window.I18n && window.I18n.getLang()) || 'en';
@@ -2921,7 +2921,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         } else {
           accClasses = isCollection
             ? 'text-slate-400 bg-transparent border-transparent hover:bg-slate-100 focus:bg-slate-100'
-            : 'text-primary bg-primary-50 border-blue-200 hover:bg-primary-100 focus:bg-primary-100';
+            : 'text-primary bg-primary-50 border-primary/25 hover:bg-primary-100 focus:bg-primary-100';
         }
 
         const accDisabled = isLocked ? 'disabled' : '';
@@ -2934,7 +2934,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer transition-colors w-[70px] sm:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
 
         const accPlaceholder = escapeHtml(window._t('placeholder.account'));
-        let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1.5 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-blue-400 cursor-text transition-colors w-[84px] sm:w-[100px] shrink-0 text-left placeholder-blue-300 border ${accClasses}">`;
+        let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1.5 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-text transition-colors w-[84px] sm:w-[100px] shrink-0 text-left placeholder-primary/40 border ${accClasses}">`;
 
         let actionButtonsHtml = '';
         const lockedTitle = escapeHtml(window._t('label.exported_locked'));
@@ -2967,10 +2967,10 @@ function updateOrCreateBlockElement(block, existingEl = null) {
           ${dateDisp}
           ${accountDisp}
           ${taxDisp}
-          <span data-id="${item.id}" data-empty="✎ ${escapeHtml(emptyMemoText)}" data-field="memo" contenteditable="${memoEditable}" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-500' : 'text-slate-900'} font-medium truncate outline-none focus:bg-primary-50 focus:ring-2 focus:ring-blue-200 px-1 rounded cursor-text transition-colors empty:inline-block empty:min-w-12 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-xs empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${memoEmptyClass}">${formatMemoHtml(item.memo)}</span>
+          <span data-id="${item.id}" data-empty="✎ ${escapeHtml(emptyMemoText)}" data-field="memo" contenteditable="${memoEditable}" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-500' : 'text-slate-900'} font-medium truncate outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors empty:inline-block empty:min-w-12 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-xs empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${memoEmptyClass}">${formatMemoHtml(item.memo)}</span>
         </div>
         <div class="flex items-center space-x-1.5 sm:space-x-4 ml-2 sm:ml-auto shrink-0">
-          <input type="text" data-id="${item.id}" data-field="amount" inputmode="decimal" placeholder="0" title="${isLocked ? lockedTitle : escapeHtml(window._t('tooltip.amount_math'))}" value="${item.amount !== null && item.amount !== '' && item.amount !== undefined ? formatCurrency(item.amount, block.currency || 'USD') : ''}" ${amountDisabled} data-action-input="setDirty" data-action-focus="select" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="bg-transparent border-0 p-0 font-medium tabular-nums tracking-tight ${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-400' : 'text-slate-900'} text-right outline-none focus:bg-primary-50 focus:ring-2 focus:ring-blue-200 px-1 rounded cursor-text transition-colors w-[50px] sm:w-[80px]">
+          <input type="text" data-id="${item.id}" data-field="amount" inputmode="decimal" placeholder="0" title="${isLocked ? lockedTitle : escapeHtml(window._t('tooltip.amount_math'))}" value="${item.amount !== null && item.amount !== '' && item.amount !== undefined ? formatCurrency(item.amount, block.currency || 'USD') : ''}" ${amountDisabled} data-action-input="setDirty" data-action-focus="select" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="bg-transparent border-0 p-0 font-medium tabular-nums tracking-tight ${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-400' : 'text-slate-900'} text-right outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors w-[50px] sm:w-[80px]">
           ${actionButtonsHtml}
         </div>
       </div>
@@ -3171,7 +3171,7 @@ async function insertTemplate(templateId) {
     setActiveQuickPeriodButton(null);
     if (document.getElementById('period-filter'))
       document.getElementById('period-filter').value = 'all';
-    showToast(window._t('toast.filter_outside'), '<span class="text-blue-400">👀</span>');
+    showToast(window._t('toast.filter_outside'), '<span class="text-primary-100">👀</span>');
   }
 
   setDirty(true);
@@ -3325,7 +3325,7 @@ function undoLastDelete() {
   }
   setDirty(true);
   renderData();
-  showToast(window._t('toast.undone'), '<span class="text-green-400">↺</span>');
+  showToast(window._t('toast.undone'), '<span class="text-emerald-400">↺</span>');
 }
 
 async function sortBlockByDate(blockId) {
@@ -3412,7 +3412,7 @@ function duplicateRecord(id) {
 
       setDirty(true);
       renderData();
-      showToast(window._t('toast.copied'), '<span class="text-green-400">📋</span>');
+      showToast(window._t('toast.copied'), '<span class="text-emerald-400">📋</span>');
 
       requestAnimationFrame(() => {
         const newDateEl = document.querySelector(
@@ -3523,8 +3523,8 @@ async function saveGrindFile(isSaveAs = false) {
           iconSvg.setAttribute('data-animating', 'true');
           const originalUse = `<use href="#icon-save"></use>`;
           iconSvg.innerHTML = `<use href="#icon-check"></use>`;
-          iconSvg.classList.add('text-green-500', 'scale-125');
-          btn.classList.add('ring-2', 'ring-green-500/20', 'bg-green-50');
+          iconSvg.classList.add('text-emerald-500', 'scale-125');
+          btn.classList.add('ring-2', 'ring-emerald-500/20', 'bg-emerald-50');
 
           if (btn.id === 'floating-save-btn') {
             btn.classList.remove('opacity-0', 'pointer-events-none');
@@ -3533,8 +3533,8 @@ async function saveGrindFile(isSaveAs = false) {
 
           setTimeout(() => {
             iconSvg.innerHTML = originalUse;
-            iconSvg.classList.remove('text-green-500', 'scale-125');
-            btn.classList.remove('ring-2', 'ring-green-500/20', 'bg-green-50');
+            iconSvg.classList.remove('text-emerald-500', 'scale-125');
+            btn.classList.remove('ring-2', 'ring-emerald-500/20', 'bg-emerald-50');
             iconSvg.removeAttribute('data-animating');
 
             if (btn.id === 'floating-save-btn' && !isDirty) {
@@ -3573,7 +3573,7 @@ async function saveGrindFile(isSaveAs = false) {
         triggerDownload(blob, fileName);
         showToast(
           window._t('toast.downloaded', fileName),
-          '<span class="text-green-400">💾</span>',
+          '<span class="text-emerald-400">💾</span>',
         );
         if (
           dirtyEpoch === epochAtExport &&
@@ -3606,7 +3606,7 @@ async function saveGrindFile(isSaveAs = false) {
 
     showToast(
       window._t('toast.saved_to', targetFileHandle.name),
-      '<span class="text-green-400">💾</span>',
+      '<span class="text-emerald-400">💾</span>',
     );
     showSaveSuccessFeedback();
     triggerHaptic();
@@ -3748,7 +3748,7 @@ async function processFileHandle(handle, isDummy = false) {
     fileHandle = handle;
     setDirty(false);
 
-    showToast(window._t('toast.file_loaded', file.name), '<span class="text-blue-400">📂</span>');
+    showToast(window._t('toast.file_loaded', file.name), '<span class="text-primary-100">📂</span>');
 
     const countRes = db.exec('SELECT COUNT(*) FROM records');
     const recordCount = countRes.length > 0 ? countRes[0].values[0][0] : 0;
@@ -3978,7 +3978,7 @@ async function exportCSV(format = 'generic') {
         renderData();
         showToast(
           window._t('toast.exported_locked', exportedIds.length),
-          '<span class="text-green-400">🔒</span>',
+          '<span class="text-emerald-400">🔒</span>',
         );
       } catch (e) {
         db.run('ROLLBACK;');
@@ -4004,7 +4004,7 @@ async function unlockExportedRecords() {
   db.run('UPDATE records SET is_exported = 0 WHERE is_exported = 1');
   setDirty(true);
   renderData();
-  showToast(window._t('toast.unlocked', count), '<span class="text-blue-400">🔓</span>');
+  showToast(window._t('toast.unlocked', count), '<span class="text-primary-100">🔓</span>');
 }
 
 async function importCSV(event) {
@@ -4246,16 +4246,16 @@ function renderCSVPreview() {
     let badgeClass = 'bg-slate-200 text-slate-500';
     if (i === mapDate) {
       label = window._t('label.date');
-      badgeClass = 'bg-primary-100 text-blue-700';
+      badgeClass = 'bg-primary-100 text-primary-hover';
     } else if (i === mapAccount) {
       label = window._t('csv.preview_account');
-      badgeClass = 'bg-purple-100 text-purple-700';
+      badgeClass = 'bg-primary-100 text-primary-hover';
     } else if (i === mapMemo) {
       label = window._t('csv.preview_memo');
-      badgeClass = 'bg-green-100 text-green-700';
+      badgeClass = 'bg-primary-100 text-primary-hover';
     } else if (i === mapAmount) {
       label = window._t('csv.preview_amount');
-      badgeClass = 'bg-orange-100 text-orange-700';
+      badgeClass = 'bg-primary-100 text-primary-hover';
     }
 
     if (label)
@@ -4518,7 +4518,7 @@ async function executeCSVImport() {
     setActiveQuickPeriodButton(null);
     let msg = window._t('toast.import_success', successCount);
     if (skipCount > 0) msg += window._t('toast.import_skip', skipCount);
-    showToast(msg, '<span class="text-green-400">✨</span>');
+    showToast(msg, '<span class="text-emerald-400">✨</span>');
     triggerHaptic();
   } catch (err) {
     db.run('ROLLBACK;');
@@ -4620,13 +4620,13 @@ function getCommandsList() {
   return [
     {
       id: 'split_stripe',
-      icon: '<svg aria-hidden="true" class="w-5 h-5 text-indigo-500"><use href="#icon-cash"></use></svg>',
+      icon: '<svg aria-hidden="true" class="w-5 h-5"><use href="#icon-cash"></use></svg>',
       title: window._t('cmd.split_stripe'),
       action: () => applyFeeSplit(0.029, 0.3, 'Stripe Fee'),
     },
     {
       id: 'split_paypal',
-      icon: '<svg aria-hidden="true" class="w-5 h-5 text-blue-500"><use href="#icon-cash"></use></svg>',
+      icon: '<svg aria-hidden="true" class="w-5 h-5"><use href="#icon-cash"></use></svg>',
       title: window._t('cmd.split_paypal'),
       action: () => applyFeeSplit(0.0349, 0.49, 'PayPal Fee'),
     },
@@ -4752,7 +4752,7 @@ function getDynamicCommands() {
         res[0].values.forEach((row) => {
           dynamicCommands.push({
             id: `tpl_insert_${row[0]}`,
-            icon: '<svg aria-hidden="true" class="w-5 h-5 text-amber-500"><use href="#icon-sparkles"></use></svg>',
+            icon: '<svg aria-hidden="true" class="w-5 h-5"><use href="#icon-sparkles"></use></svg>',
             rawSearchText: window._t('cmd.insert', row[1]),
             title: window._t('cmd.insert', escapeHtml(row[1])),
             action: () => insertTemplate(row[0]),
@@ -4796,7 +4796,7 @@ function getFilteredCommands(query) {
           typeof getDbSetting === 'function' ? getDbSetting('baseCurrency', 'USD') : 'USD';
         filtered.unshift({
           id: 'calculator',
-          icon: '<svg aria-hidden="true" class="w-5 h-5 text-green-500"><use href="#icon-sparkles"></use></svg>',
+          icon: '<svg aria-hidden="true" class="w-5 h-5"><use href="#icon-sparkles"></use></svg>',
           title: `= ${formatCurrencyAmount(calcResult, baseCurrency)} <span class="text-xs text-slate-400 ml-2">${escapeHtml(window._t('cmd.calc_hint'))}</span>`,
           action: () => {
             const resultStr = calcResult.toString();
@@ -4823,14 +4823,14 @@ function getFilteredCommands(query) {
 
                 showToast(
                   window._t('cmd.calc_inserted', resultStr),
-                  '<span class="text-green-400">✨</span>',
+                  '<span class="text-emerald-400">✨</span>',
                 );
                 return;
               }
             }
             showToast(
               window._t('cmd.calc_copied', formatCurrencyAmount(calcResult, baseCurrency)),
-              '<span class="text-green-400">📋</span>',
+              '<span class="text-emerald-400">📋</span>',
             );
           },
         });
@@ -5301,7 +5301,7 @@ function formatMemoHtml(memo) {
     result += escapeHtml(text.slice(lastIndex, match.index));
     const hash = escapeHtml(match[1]);
     const tag = escapeHtml(match[2]);
-    result += `<span class="text-blue-500 bg-primary-50 px-1 rounded cursor-pointer hover:bg-primary-100 transition-colors" data-action="filterByTag" data-tag="${tag}">${hash}${tag}</span>`;
+    result += `<span class="text-primary bg-primary-50 px-1 rounded cursor-pointer hover:bg-primary-100 transition-colors" data-action="filterByTag" data-tag="${tag}">${hash}${tag}</span>`;
     lastIndex = match.index + match[0].length;
   }
   result += escapeHtml(text.slice(lastIndex));
