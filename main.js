@@ -2817,9 +2817,9 @@ function updateOrCreateBlockElement(block, existingEl = null) {
   const untitledText = window._t('label.unnamed');
 
   const headerHtml = `
-    <div data-action="toggleBlock" data-id="${block.id}" class="bg-slate-50/50 px-8 py-5 border-b border-slate-100 flex justify-between items-center transition-colors cursor-pointer select-none group/header hover:bg-slate-100">
-      <div class="flex items-center gap-3 overflow-hidden min-w-0 flex-1">
-        <svg aria-hidden="true" id="block-icon-${block.id}" class="w-5 h-5 text-slate-400 transition-transform duration-200" style="transform: ${iconRotation};"><use href="#icon-chevron-down"></use></svg>
+    <div data-action="toggleBlock" data-id="${block.id}" class="bg-slate-50/50 px-4 sm:px-8 py-5 border-b border-slate-100 flex max-sm:flex-wrap max-sm:gap-y-2 justify-between items-center transition-colors cursor-pointer select-none group/header hover:bg-slate-100">
+      <div class="flex items-center gap-3 overflow-hidden min-w-0 flex-1 max-sm:basis-full">
+        <svg aria-hidden="true" id="block-icon-${block.id}" class="w-5 h-5 max-sm:shrink-0 text-slate-400 transition-transform duration-200" style="transform: ${iconRotation};"><use href="#icon-chevron-down"></use></svg>
         <h2 data-id="${block.id}" data-empty="✎ ${escapeHtml(untitledText)}" data-field="memo" contenteditable="true" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-stop-propagation="true" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="select-text text-xl font-extrabold text-slate-900 tracking-tight outline-none focus:bg-white focus:ring-2 focus:ring-primary/30 px-1 rounded cursor-text truncate transition-colors empty:inline-block empty:min-w-20 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-sm empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${blockTitleEmptyClass}">${formatMemoHtml(block.memo)}</h2>
 
         <select data-id="${block.id}" data-field="currency" data-action-change="updateRecord" data-stop-propagation="true" class="text-xs px-2 py-1 rounded bg-white border border-slate-200 text-slate-500 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer ml-2 shadow-sm font-bold">
@@ -2828,7 +2828,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
 
         ${blockBadgeHtml}
       </div>
-      <div class="flex items-center shrink-0">
+      <div class="flex items-center max-sm:w-full max-sm:justify-end shrink-0">
         <div class="font-bold tabular-nums tracking-tight text-slate-900 text-lg flex flex-wrap justify-end items-baseline gap-x-2">
           <span class="text-slate-400 text-sm font-sans mr-0.5">${roundAmount(blockTotal, block.currency || 'USD') < 0 ? '-' : ''}${getCurrencySymbol(block.currency || 'USD')}</span>
           <span id="block-total-${block.id}" class="flex flex-wrap justify-end gap-x-3">${formatCurrency(Math.abs(blockTotal), block.currency || 'USD')}</span>
@@ -2883,14 +2883,14 @@ function updateOrCreateBlockElement(block, existingEl = null) {
 
             const diff = currentFiscalYear - itemFiscalYear;
             if (diff === 1) {
-              badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.prior_title'))}">${escapeHtml(window._t('badge.prior'))}</span>`;
+              badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1 sm:mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.prior_title'))}">${escapeHtml(window._t('badge.prior'))}</span>`;
             } else if (diff >= 2) {
-              badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.older_title'))}">${escapeHtml(window._t('badge.older'))}</span>`;
+              badgeHtml = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 mr-1 sm:mr-1.5 shrink-0 select-none" title="${escapeHtml(window._t('badge.older_title'))}">${escapeHtml(window._t('badge.older'))}</span>`;
             }
 
             const dateEditable = isLocked ? 'false' : 'true';
             let dateClasses =
-              'text-xs font-mono mr-2 sm:mr-3 border px-1.5 py-0.5 rounded outline-none focus:ring-2 cursor-text transition-colors';
+              'text-xs font-mono mr-1 sm:mr-3 border px-1.5 py-0.5 rounded outline-none focus:ring-2 cursor-text transition-colors';
 
             if (isLocked) {
               dateClasses +=
@@ -2931,16 +2931,16 @@ function updateOrCreateBlockElement(block, existingEl = null) {
           ? 'text-slate-400 bg-slate-50 border-slate-100 cursor-not-allowed opacity-70'
           : 'text-slate-500 bg-slate-100 border-slate-200 hover:bg-slate-200 focus:bg-slate-200';
 
-        const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer transition-colors w-[70px] sm:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
+        const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-1 sm:mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer transition-colors w-[62px] sm:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
 
         const accPlaceholder = escapeHtml(window._t('placeholder.account'));
-        let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1.5 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-text transition-colors w-[84px] sm:w-[100px] shrink-0 text-left placeholder-primary/40 border ${accClasses}">`;
+        let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1 sm:px-1.5 py-0.5 rounded mr-1 sm:mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-text transition-colors w-[52px] sm:w-[100px] max-sm:grow max-sm:max-w-24 shrink-0 text-left placeholder-primary/40 border ${accClasses}">`;
 
         let actionButtonsHtml = '';
         const lockedTitle = escapeHtml(window._t('label.exported_locked'));
         if (isLocked) {
           actionButtonsHtml = `
-        <span class="text-slate-400 p-1.5" title="${lockedTitle}" aria-label="${lockedTitle}">
+        <span class="text-slate-400 p-1.5 max-sm:ml-auto" title="${lockedTitle}" aria-label="${lockedTitle}">
           <svg aria-hidden="true" class="w-4 h-4"><use href="#icon-lock"></use></svg>
         </span>
       `;
@@ -2950,7 +2950,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
             checkBtnHtml = `<button data-action="createCollectionRecord" data-id="${item.id}" aria-label="${escapeHtml(window._t('title.create_settlement'))}" class="text-slate-300 hover:text-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200 rounded p-1.5 sm:p-2 -m-1 transition-colors cursor-pointer" title="${escapeHtml(window._t('title.create_settlement'))}"><svg aria-hidden="true" class="w-4 h-4 pointer-events-none"><use href="#icon-check-circle"></use></svg></button>`;
           }
           actionButtonsHtml = `
-        <div class="flex items-center space-x-0.5 sm:space-x-1 md:opacity-0 md:group-hover/item:opacity-100 focus-within:opacity-100 transition-opacity">
+        <div class="flex items-center max-sm:ml-auto space-x-0.5 sm:space-x-1 md:opacity-0 md:group-hover/item:opacity-100 focus-within:opacity-100 transition-opacity">
           ${checkBtnHtml}
           <button data-action="duplicateRecord" data-id="${item.id}" aria-label="${escapeHtml(window._t('title.duplicate'))}" class="text-slate-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30 rounded p-1.5 sm:p-2 -m-1 transition-colors cursor-pointer" title="${escapeHtml(window._t('title.duplicate'))}"><svg aria-hidden="true" class="w-4 h-4 pointer-events-none"><use href="#icon-copy"></use></svg></button>
           <button data-action="deleteRecord" data-id="${item.id}" aria-label="${escapeHtml(window._t('title.delete'))}" class="text-slate-300 hover:text-red-500 focus:outline-none focus:ring-2 focus:ring-red-200 rounded transition-colors text-xl sm:text-2xl leading-none p-1.5 sm:p-2 -m-1 cursor-pointer" title="${escapeHtml(window._t('title.delete'))}">&times;</button>
@@ -2962,15 +2962,15 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         const amountDisabled = isLocked ? 'disabled' : '';
 
         return `
-      <div class="flex justify-between items-center px-4 sm:px-8 py-3 sm:py-3.5 border-b border-slate-50 group/item transition-colors ${isLocked ? 'bg-slate-100/30 opacity-75' : isCollection ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'}">
-        <div class="flex items-center flex-1 min-w-0">
+      <div class="flex max-sm:flex-wrap max-sm:gap-y-2 justify-between items-center px-4 sm:px-8 py-3 sm:py-3.5 border-b border-slate-50 group/item transition-colors ${isLocked ? 'bg-slate-100/30 opacity-75' : isCollection ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'}">
+        <div class="flex max-sm:contents items-center flex-1 min-w-0">
           ${dateDisp}
           ${accountDisp}
           ${taxDisp}
-          <span data-id="${item.id}" data-empty="✎ ${escapeHtml(emptyMemoText)}" data-field="memo" contenteditable="${memoEditable}" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-500' : 'text-slate-900'} font-medium truncate outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors empty:inline-block empty:min-w-12 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-xs empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${memoEmptyClass}">${formatMemoHtml(item.memo)}</span>
+          <span data-id="${item.id}" data-empty="✎ ${escapeHtml(emptyMemoText)}" data-field="memo" contenteditable="${memoEditable}" data-action-input="setDirtyContentEditable" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-500' : 'text-slate-900'} font-medium truncate max-sm:-order-2 max-sm:grow max-sm:basis-[calc(100%-7.25rem)] max-sm:pl-0 outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors empty:inline-block empty:min-w-12 empty:bg-slate-100 empty:before:text-slate-400 empty:before:text-xs empty:before:font-normal empty:before:pointer-events-none empty:focus:before:opacity-50 ${memoEmptyClass}">${formatMemoHtml(item.memo)}</span>
         </div>
-        <div class="flex items-center space-x-1.5 sm:space-x-4 ml-2 sm:ml-auto shrink-0">
-          <input type="text" data-id="${item.id}" data-field="amount" inputmode="decimal" placeholder="0" title="${isLocked ? lockedTitle : escapeHtml(window._t('tooltip.amount_math'))}" value="${item.amount !== null && item.amount !== '' && item.amount !== undefined ? formatCurrency(item.amount, block.currency || 'USD') : ''}" ${amountDisabled} data-action-input="setDirty" data-action-focus="select" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="bg-transparent border-0 p-0 font-medium tabular-nums tracking-tight ${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-400' : 'text-slate-900'} text-right outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors w-[50px] sm:w-[80px]">
+        <div class="flex max-sm:contents items-center sm:space-x-4 sm:ml-auto shrink-0">
+          <input type="text" data-id="${item.id}" data-field="amount" inputmode="decimal" placeholder="0" title="${isLocked ? lockedTitle : escapeHtml(window._t('tooltip.amount_math'))}" value="${item.amount !== null && item.amount !== '' && item.amount !== undefined ? formatCurrency(item.amount, block.currency || 'USD') : ''}" ${amountDisabled} data-action-input="setDirty" data-action-focus="select" data-action-paste="handlePlainTextPaste" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="bg-transparent border-0 p-0 font-medium tabular-nums tracking-tight ${isLocked ? 'text-slate-400 cursor-not-allowed' : isCollection ? 'text-slate-400' : 'text-slate-900'} text-right outline-none focus:bg-primary-50 focus:ring-2 focus:ring-primary/25 px-1 rounded cursor-text transition-colors max-sm:-order-1 max-sm:pr-0 w-28 sm:w-[80px]">
           ${actionButtonsHtml}
         </div>
       </div>
