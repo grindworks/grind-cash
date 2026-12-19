@@ -2929,9 +2929,9 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         const taxDisabled = isLocked ? 'disabled' : '';
         const taxClasses = isLocked
           ? 'text-slate-400 bg-slate-50 border-slate-100 cursor-not-allowed opacity-70'
-          : 'text-emerald-600 bg-emerald-50 border-emerald-200 hover:bg-emerald-100 focus:bg-emerald-100';
+          : 'text-slate-500 bg-slate-100 border-slate-200 hover:bg-slate-200 focus:bg-slate-200';
 
-        const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer transition-colors w-[70px] sm:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
+        const taxDisp = `<select data-id="${item.id}" data-field="tax_rate" ${taxDisabled} data-action-change="updateRecord" class="text-xs px-1 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-pointer transition-colors w-[70px] sm:w-[85px] shrink-0 text-left border ${taxClasses}">${getTaxOptionsHtml(taxStr)}</select>`;
 
         const accPlaceholder = escapeHtml(window._t('placeholder.account'));
         let accountDisp = `<input type="text" data-id="${item.id}" data-field="account" list="account-suggestions" value="${escapeHtml(accStr)}" placeholder="${accPlaceholder}" ${accDisabled} data-action-focus="select" data-action-input="setDirty" data-action-keydown="blurOnEnter" data-action-blur="updateRecord" class="text-xs px-1.5 py-0.5 rounded mr-2 outline-none focus:ring-2 focus:ring-primary/60 cursor-text transition-colors w-[84px] sm:w-[100px] shrink-0 text-left placeholder-primary/40 border ${accClasses}">`;
