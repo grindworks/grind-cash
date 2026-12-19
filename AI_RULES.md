@@ -12,13 +12,9 @@
 
 ## 2. Data and files
 
-- Name (owner, 2026-12-08): the app is shown as **Cash**, like People and QR Coder. Internal identifiers keep the old name and never change: `DB_NAME = 'GrindCashDB'` (the IndexedDB draft store; renaming it loses users' drafts), the `grindcash-` prefix of `CACHE_NAME` in `sw.js`, the `.cash` extension, the `GRINDEN2` format, the `/tools/cash/` URL and the repository name.
+- Name (owner, 2026-12-08): the app is shown as **Cash**, like Money, People and QR Coder. Internal identifiers keep the old name and never change: `DB_NAME = 'GrindCashDB'` (the IndexedDB draft store; renaming it loses users' drafts), the `grindcash-` prefix of `CACHE_NAME` in `sw.js`, the `.cash` extension, the `GRINDEN2` format, the `/tools/cash/` URL and the repository name.
+- Locked records: an exported record (`is_exported`) is locked; check it as the PWA rules below say.
 - Files: SQLite databases opened as `.cash` or `.grind` (`manifest.json` file handlers).
-- SQL: ALWAYS use parameterized queries (`db.prepare("... WHERE id = ?")`). Never interpolate variables into SQL strings.
-- **Zero-trust UI:** The SQLite database is the source of truth. Do not rely only on HTML attributes (`disabled`, `contenteditable="false"`) to lock records. Check the record's state (e.g., `is_exported`) in SQL before every `UPDATE` or `DELETE`.
-- `sql.js` does not auto-persist. Every INSERT, UPDATE or DELETE must call `setDirty(true)` so the user is warned before closing the tab. Drafts are saved on `draftTimer` while the app is active (see the PWA rules below, Data and files).
-- **Precision:** Never let display formatters (e.g., `Intl.NumberFormat`) hide floating-point error. For currencies without decimals (such as JPY), round with `Math.round()` _before_ saving to the database.
-- **DOM guardrails:** Cap options, tags and search results in the SQL query (e.g., `LIMIT 100`). Rendering thousands of DOM nodes at once stalls the UI on large datasets.
 
 ## 3. UI
 
@@ -26,17 +22,13 @@
 - Product-specific top-bar controls: UI language, dictionary and base currency selectors, placed before the file password field.
 - UI languages: English, Japanese, German, French, Spanish and Italian, in `lang/`, for overseas users. Do not add or drop a language without asking.
 
-## 4. Code
-
-- Stricter than Grind rules §5: write comments as concise Git-style English in the imperative mood ("Fix data validation", not "This fixes data validation").
-
-## 5. Known gaps against the PWA rules below
+## 4. Known gaps against the PWA rules below
 
 - Japanese outside `lang/`: the default Japanese account dictionaries and CSV header/date patterns in `main.js` (data, not UI strings), and the `lang="ja"` SEO text in the `<noscript>` block of `index.html`.
 
 ## Grind rules
 
-Rules that hold for every Grind product, kept here in full (there is no shared rules file). The product rules above win on their own details, but cannot loosen §4 (data safety) or a rule marked "never"; if one must, ask the owner first. § numbers refer to the sections below.
+Rules that hold for every Grind product, kept here in full (there is no shared rules file). The product rules above win on their own details, but cannot loosen §4 (data safety), security, store and platform requirements, or a decision the owner has dated; if one must, ask the owner first. Everything else records the current choice: follow it in the work, and propose a better one when you see it. § numbers refer to the sections below.
 
 These rules describe the current direction, not limits on the owner. When the owner asks for something a rule seems to block, name the rule and ask whether to change it; never refuse the request because of the rule.
 
@@ -98,11 +90,12 @@ These rules describe the current direction, not limits on the owner. When the ow
 
 ### 7. Translation
 
-Decided 2026-12-02, owner's fixed rule, every Grind app: all Grind apps read as one family in each language, and as the operating system itself does.
+Default across the series (decided 2026-12-02): Grind apps read as one family in each language, and as the operating system itself does.
 
 - Use the system's own words in each language (Apple's current UI and support pages on Apple platforms): menus, keys, the Trash, Quick Look. Check them there rather than guessing.
 - Address the user as the system does: German `du` (never `Sie`), French `vous`, Spanish `tú` (Spain), Portuguese `você` (Brazil). Menu items, buttons and labels take the infinitive or a plain noun, not an address.
 - An app's own term never uses the system's name for one of its places or features in that language. GrindFiles' desk is not the Desktop: `Arbeitstisch`, `table de travail`, `bancada`, never `Schreibtisch`, `bureau` or Portuguese `mesa` (Spanish `mesa` is fine: there the Desktop is `Escritorio`).
+- One word per thing across the whole series (owner, 2026-12-05): new or changed text takes its word from `~/Developer/Grinds/grind-template/glossary.json` where the glossary has one, in each language the product ships.
 - One term per idea in an app, the same in messages, help tags and Shortcuts phrases. Menu commands named in a sentence are quoted, with each language's quotes: “…” (en, es, pt), „…“ (de), « … » (fr), 「…」 (ja).
 - Never build sentences from pieces in code: counts use the catalog's plural variations, a list of names uses a localized separator, and text appended to a sentence carries its own leading space in languages that need one.
 - The same source text with two meanings gets two keys (GrindFiles' 移動 was both Move and Go).
@@ -140,6 +133,12 @@ The PWAs are mostly maintained today: fix what is broken and keep changes small 
 - When the user sets a file password, encrypt with Web Crypto AES-256-GCM in the `GRINDEN2` format, the same in all four apps (`MAGIC_BYTES` in `main.js`). Keep files saved by earlier versions readable.
 - Treat opened, dropped, pasted and shared data as untrusted: bound its size, validate it, wrap decryption and parsing (JSON, CSV) in `try...catch`, and fail with a toast or dialog that lets the user retry without reloading.
 - Track unsaved changes with `isDirty` / `setDirty()` and warn before the tab closes. Never rely on async work in `beforeunload` or `visibilitychange` to save data; the browser may kill it. Keep a draft of unsaved work in IndexedDB on debounced timers while the app is active. The draft is not the user's file; saving the file stays an explicit user action.
+- In the apps on `sql.js` (cash, money, people), the SQLite database is the source of truth:
+  - ALWAYS use parameterized queries (`db.prepare("... WHERE id = ?")`). Never interpolate variables into SQL strings.
+  - `sql.js` does not auto-persist. Every INSERT, UPDATE or DELETE must call `setDirty(true)`. IndexedDB holds only the draft, saved on `draftTimer`.
+  - Do not rely only on HTML attributes (`disabled`, `contenteditable="false"`) to lock a record. Where records can be locked, check the state in SQL before every `UPDATE` or `DELETE`.
+  - Never let display formatters (e.g., `Intl.NumberFormat`) hide floating-point error in amounts. For currencies without decimals (such as JPY), round to whole units _before_ saving to the database.
+- Cap options, tags and search results (e.g., `LIMIT 100` in the query). Rendering thousands of DOM nodes at once stalls the UI on large datasets.
 - Passwords and other secrets never go in logs or URLs.
 - The clipboard always gets `text/plain` (Markdown text for a list, vCard text for a contact), plus `text/html` or `image/png` where the content needs it. Never custom clipboard formats.
 - Revoke object URLs when done, and avoid deep-copying large Base64 strings (logos, images).
@@ -203,5 +202,12 @@ The four PWAs must feel like one product family. A user who knows one should fin
 
 - Identifiers, code, comments, console messages and Git commit messages in English.
 - UI text follows the "Wording and language" rules in UI above. Other languages may appear only in UI strings (the `lang/` files, or inline in a single-language app) and in data the code must match or produce (for example full-width punctuation in a regex, or a built-in Japanese dictionary). A product's file may add rules, but never a language the shared rule excludes.
-- Comments follow Grind rules §5. Apply this to code you add or change; do not churn existing comments only to comply.
+- Comments follow Grind rules §5, in concise Git-style English in the imperative mood ("Fix data validation", not "This fixes data validation"). Apply this to code you add or change; do not churn existing comments only to comply.
 - Before suggesting an optimization, follow the real data flow in the browser (component scope vs `window`, what is persisted and when).
+
+### Checking
+
+- The PWAs have no test suite. Before saying something is done, and before every commit, run `node --check` on every changed script, check the HTML and JSON-LD of a changed page, and exercise the change in a browser.
+- Check that `CACHE_NAME` was bumped when a precached file changed, and that `styles.css` was rebuilt when classes changed.
+- The published copy is in `~/Developer/Grinds/websites/grindsite.com/tools/` (not in git; the owner uploads it). After a change, copy the changed served files there.
+- A commit that changes only documents may skip these checks. Say so in the chat.
