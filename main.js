@@ -2734,9 +2734,9 @@ function generateBlockFormHtml(blockId, defaultDate, defaultAccount) {
           <input type="date" class="${dateInputClass}" value="${defaultDate}" aria-label="${escapeHtml(window._t('label.date'))}" data-i18n-aria-label="label.date" data-action-input="setDirtyAndCheckFutureDate">
           <button type="button" data-action="adjustDate" data-delta="1" class="text-slate-400 hover:text-slate-800 w-8 h-8 hidden sm:flex items-center justify-center font-bold cursor-pointer outline-none transition-colors touch-manipulation">+</button>
         </div>
-        <input type="text" placeholder="${escapeHtml(window._t('placeholder.account'))}" aria-label="${escapeHtml(window._t('placeholder.account'))}" data-i18n-placeholder="placeholder.account" data-i18n-aria-label="placeholder.account" value="${escapeHtml(defaultAccount)}" spellcheck="false" autocomplete="off" list="account-suggestions" data-action-input="setDirty" data-action-focus="select" data-action-keydown="focusNextMemo" class="item-account [&::-webkit-calendar-picker-indicator]:hidden! bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 p-0 text-slate-600 placeholder-slate-400 w-20 shrink-0 text-sm outline-none text-center" style="min-width: 60px;">
+        <input type="text" placeholder="${escapeHtml(window._t('placeholder.account'))}" aria-label="${escapeHtml(window._t('placeholder.account'))}" data-i18n-placeholder="placeholder.account" data-i18n-aria-label="placeholder.account" value="${escapeHtml(defaultAccount)}" spellcheck="false" autocomplete="off" list="account-suggestions" data-action-input="setDirty" data-action-focus="select" data-action-keydown="focusNextMemo" class="item-account [&::-webkit-calendar-picker-indicator]:hidden! bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 p-0 text-slate-600 placeholder-slate-400 w-20 sm:shrink-0 text-sm outline-none text-center" style="min-width: 60px;">
       </div>
-      <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto md:flex-1 pl-6 md:pl-0 mt-2 sm:mt-0">
+      <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto md:flex-1 sm:pl-6 md:pl-0 mt-2 sm:mt-0">
         <input type="text" placeholder="${escapeHtml(window._t('placeholder.add_entry'))}" aria-label="${escapeHtml(window._t('placeholder.add_entry'))}" data-i18n-placeholder="placeholder.add_entry" data-i18n-aria-label="placeholder.add_entry" list="memo-suggestions" data-action-input="setDirty" data-action-blur="autoSuggestAccount" data-action-focus="scrollIntoView" data-action-keydown="focusNextAmount" class="item-memo bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 px-1 rounded-sm p-0 text-slate-900 placeholder-slate-400 flex-1 text-sm font-medium outline-none min-w-[100px]">
         <input type="text" inputmode="decimal" placeholder="${escapeHtml(window._t('placeholder.amount'))}" aria-label="${escapeHtml(window._t('placeholder.amount'))}" data-i18n-placeholder="placeholder.amount" data-i18n-aria-label="placeholder.amount" spellcheck="false" autocomplete="off" title="${escapeHtml(window._t('tooltip.amount_math'))}" data-i18n-title="tooltip.amount_math" class="item-amount bg-transparent border-0 focus:ring-2 focus:ring-primary-100 focus:bg-primary-50/50 px-1 rounded-sm p-0 text-right tabular-nums tracking-tight text-slate-900 placeholder-slate-400 w-24 sm:w-32 shrink-0 text-sm outline-none" style="min-width: 104px;" data-action-input="setDirty" data-action-focus="scrollIntoView" data-action-keydown="submitOnTab">
       </div>
@@ -2992,7 +2992,7 @@ function updateOrCreateBlockElement(block, existingEl = null) {
         </div>
         <div id="block-body-${block.id}" class="transition-all duration-300 ease-in-out overflow-hidden" style="max-height: ${maxH}; opacity: ${op};">
           <div class="items-container">${newItemsHtml}</div>
-          <div class="form-container px-8 py-4 bg-white transition-colors">
+          <div class="form-container px-4 sm:px-8 py-4 bg-white transition-colors">
             ${generateBlockFormHtml(block.id, defaultDate, defaultAccount)}
           </div>
         </div>
