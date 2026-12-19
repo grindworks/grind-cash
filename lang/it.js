@@ -84,6 +84,7 @@ export default {
     '⚠️ AVVERTENZA ⚠️\nLa password è vuota.\nSalvare ora rimuoverà la crittografia e salverà in testo normale.\n\nSei sicuro di voler rimuovere la crittografia?',
   'alert.pw_empty_canceled': 'Salvataggio annullato. Imposta una password.',
   'alert.pw_mismatch': '❌ Le password non corrispondono. Salvataggio annullato.',
+  'alert.pw_too_short': '❌ La password deve contenere almeno {0} caratteri. Inseriscine una più lunga e salva di nuovo.',
   'alert.pw_incorrect': '❌ Password errata oppure il file è danneggiato.',
   'alert.write_permission_fail':
     'Impossibile ottenere l\'autorizzazione di scrittura. Il browser potrebbe averla revocata.\n\nProva "Salva come".',

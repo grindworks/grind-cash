@@ -82,6 +82,7 @@ export default {
     '⚠️ WARNING ⚠️\nPassword is empty.\nSaving now will remove encryption and save in plain text.\n\nAre you sure you want to remove encryption?',
   'alert.pw_empty_canceled': 'Save canceled. Please set a password.',
   'alert.pw_mismatch': '❌ Passwords do not match. Save canceled.',
+  'alert.pw_too_short': '❌ The password must be at least {0} characters. Enter a longer one and save again.',
   'alert.pw_incorrect': '❌ Incorrect password, or the file is corrupted.',
   'alert.write_permission_fail':
     'Could not get write permission. The browser may have revoked it.\n\nPlease try "Save As".',

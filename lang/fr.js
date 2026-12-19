@@ -85,6 +85,7 @@ export default {
     '⚠️ AVERTISSEMENT ⚠️\nLe mot de passe est vide.\nEnregistrer maintenant supprimera le chiffrement et enregistrera en texte brut.\n\nÊtes-vous sûr de vouloir supprimer le chiffrement ?',
   'alert.pw_empty_canceled': 'Enregistrement annulé. Veuillez définir un mot de passe.',
   'alert.pw_mismatch': '❌ Les mots de passe ne correspondent pas. Enregistrement annulé.',
+  'alert.pw_too_short': '❌ Le mot de passe doit contenir au moins {0} caractères. Saisissez-en un plus long et enregistrez à nouveau.',
   'alert.pw_incorrect': '❌ Mot de passe incorrect ou fichier corrompu.',
   'alert.write_permission_fail':
     "Impossible d'obtenir l'autorisation d'écriture. Le navigateur l'a peut-être révoquée.\n\nVeuillez essayer \"Enregistrer sous\".",

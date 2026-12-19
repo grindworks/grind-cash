@@ -85,6 +85,7 @@ export default {
     '⚠️ WARNUNG ⚠️\nPasswort ist leer.\nWenn du jetzt speicherst, wird die Verschlüsselung aufgehoben und die Datei im Klartext gespeichert.\n\nBist du sicher, dass du die Verschlüsselung aufheben möchtest?',
   'alert.pw_empty_canceled': 'Speichern abgebrochen. Bitte lege ein Passwort fest.',
   'alert.pw_mismatch': '❌ Passwörter stimmen nicht überein. Speichern abgebrochen.',
+  'alert.pw_too_short': '❌ Das Passwort muss mindestens {0} Zeichen lang sein. Gib ein längeres ein und sichere erneut.',
   'alert.pw_incorrect': '❌ Falsches Passwort oder die Datei ist beschädigt.',
   'alert.write_permission_fail':
     'Schreibberechtigung konnte nicht eingeholt werden. Der Browser hat sie möglicherweise widerrufen.\n\nVersuche es bitte mit „Speichern unter“.',

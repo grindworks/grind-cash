@@ -25,7 +25,7 @@ Once you "Install as app" from your browser, it launches quickly and keeps worki
 ### 3. File System Access API & Strong Encryption Protection
 
 Directly read and write the `.cash` file located on your OS locally from the browser.
-Upon saving, strong encryption using `AES-256-GCM` via the Web Crypto API is applied. Without the password, practical decryption is infeasible; still use a strong password (weak passwords can be attacked offline).
+Upon saving, strong encryption using `AES-256-GCM` via the Web Crypto API is applied. Without the password, practical decryption is infeasible; still use a strong password (weak passwords can be attacked offline). New passwords need at least 8 characters.
 
 - **🚨 Warning:** If you forget your password, data recovery is technically 100% impossible due to the encryption mechanism. Please manage your password with extreme care.
 - **💡 Recommended Browsers:** We strongly recommend using **Chrome** or **Edge**, which fully support direct overwrite saving (File System Access API). (Safari/Firefox will prompt a download save every time).
@@ -153,7 +153,7 @@ PHPもデータベースサーバーも不要です。
 ### 3. File System Access API & 強固な暗号化による保護
 
 OSのローカルにある `.cash` ファイルをブラウザから直接読み書きします。
-保存時には Web Crypto API を用いた `AES-256-GCM` による強力な暗号化が施されます。パスワードがなければ現実的な解読は困難ですが、弱いパスワードはオフライン攻撃の対象になり得るため、十分に強いパスワードを使ってください。
+保存時には Web Crypto API を用いた `AES-256-GCM` による強力な暗号化が施されます。パスワードがなければ現実的な解読は困難ですが、弱いパスワードはオフライン攻撃の対象になり得るため、十分に強いパスワードを使ってください。新しく設定するパスワードは8文字以上です。
 
 - **🚨 警告:** パスワードを忘れた場合、暗号化の仕組み上、データの復元は技術的に100%不可能です。パスワードの管理には十分ご注意ください。
 - **💡 推奨ブラウザ:** 直接の上書き保存（File System Access API）をフルサポートしている **Chrome** または **Edge** のご利用を強く推奨します（Safari/Firefoxでは毎回ダウンロード保存となります）。

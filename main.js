@@ -199,7 +199,21 @@ async function getPasswordHash(password) {
 }
 
 // --- Secure password management (in-memory only) ---
-async function importPasswordKey(password) {
+// File passwords are NFC-normalized, so the same text typed on another device gives the same key
+const MIN_FILE_PASSWORD_LENGTH = 8;
+
+function normalizePassword(password) {
+  return String(password || '').normalize('NFC');
+}
+
+// Files saved before normalization may use the password exactly as it was typed (composed or decomposed)
+function passwordCandidates(password) {
+  const typed = String(password || '');
+  return [...new Set([typed.normalize('NFC'), typed, typed.normalize('NFD')])];
+}
+
+async function importPasswordKey(rawPassword) {
+  const password = normalizePassword(rawPassword);
   const key = await window.crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(password),
@@ -765,6 +779,27 @@ async function decryptData(encryptedData, keyMaterial) {
   }
 }
 
+// Open with a typed password, including files saved before normalization
+async function decryptWithPassword(encryptedData, password) {
+  if (!password) throw new Error('Need password');
+  let lastError = null;
+  for (const candidate of passwordCandidates(password)) {
+    try {
+      const keyMaterial = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(candidate),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveKey'],
+      );
+      return await decryptData(encryptedData, keyMaterial);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError;
+}
+
 function migrateDatabase() {
   if (!db) return;
   try {
@@ -896,8 +931,8 @@ async function initSQLite() {
                   document.body.innerHTML = `<h1 style='text-align:center; margin-top:20vh;'>${window._t('error.security_stop_desc')}</h1>`;
                   return;
                 }
+                Uints = await decryptWithPassword(copy, password);
                 const candidate = await importPasswordKey(password);
-                Uints = await decryptData(copy, candidate.key);
                 applyMasterKey(candidate.key, candidate.hash);
                 success = true;
               }
@@ -3449,11 +3484,15 @@ async function saveGrindFile(isSaveAs = false) {
 
     // Apply a newly entered password after confirmation
     const pwInput = document.getElementById('file-password');
-    const typedPassword = pwInput ? pwInput.value : '';
+    const typedPassword = normalizePassword(pwInput ? pwInput.value : '');
     if (typedPassword) {
+      if (typedPassword.length < MIN_FILE_PASSWORD_LENGTH) {
+        await appAlert(window._t('alert.pw_too_short', MIN_FILE_PASSWORD_LENGTH));
+        return;
+      }
       const confirmPw = await appPrompt(window._t('prompt.pw_new'), '', { type: 'password' });
       if (confirmPw === null) return;
-      if (confirmPw !== typedPassword) {
+      if (normalizePassword(confirmPw) !== typedPassword) {
         await appAlert(window._t('alert.pw_mismatch'));
         return;
       }
@@ -3643,8 +3682,8 @@ async function processFileHandle(handle, isDummy = false) {
             if (password === null) {
               throw new Error('Canceled');
             }
+            Uints = await decryptWithPassword(copy, password);
             const candidate = await importPasswordKey(password);
-            Uints = await decryptData(copy, candidate.key);
             fileKey = candidate.key;
             fileKeyHash = candidate.hash;
             success = true;

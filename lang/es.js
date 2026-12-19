@@ -82,6 +82,7 @@ export default {
     '⚠️ ADVERTENCIA ⚠️\nLa contraseña está vacía.\nGuardar ahora eliminará el cifrado y guardará en texto plano.\n\n¿Seguro que quieres eliminar el cifrado?',
   'alert.pw_empty_canceled': 'Guardado cancelado. Por favor, establece una contraseña.',
   'alert.pw_mismatch': '❌ Las contraseñas no coinciden. Guardado cancelado.',
+  'alert.pw_too_short': '❌ La contraseña debe tener al menos {0} caracteres. Escribe una más larga y guarda de nuevo.',
   'alert.pw_incorrect': '❌ Contraseña incorrecta o el archivo está dañado.',
   'alert.write_permission_fail':
     'No se pudo obtener el permiso de escritura. El navegador puede haberlo revocado.\n\nPor favor, prueba con “Guardar como”.',
