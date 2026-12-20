@@ -101,7 +101,7 @@ Encryption and decryption (AES-256-GCM with PBKDF2, 600,000 iterations) use the 
 - `assets/` : Bundled sql.js Wasm
 - `sw.js` : Service Worker for PWA (offline use, cache management)
 - `manifest.json` : PWA Manifest (File Handling API registration)
-- `AI_RULES.md` : Product rules for contributors and AI agents
+- `AGENTS.md` : Product rules for contributors and AI agents
 
 ## Development Background
 
@@ -230,7 +230,7 @@ XeroやQuickBooksなどの標準的な勘定科目に加え、自分だけのカ
 - `assets/` : 同梱の sql.js Wasm
 - `sw.js` : PWA用の Service Worker（オフライン対応、キャッシュ管理）
 - `manifest.json` : PWAマニフェスト（File Handling APIの登録）
-- `AI_RULES.md` : コントリビュータ / AI 向けルール
+- `AGENTS.md` : コントリビュータ / AI 向けルール
 
 ## 開発の背景
 
