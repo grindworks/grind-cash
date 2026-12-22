@@ -25,7 +25,7 @@ Once you "Install as app" from your browser, it launches quickly and keeps worki
 ### 3. File System Access API & Strong Encryption Protection
 
 Directly read and write the `.cash` file located on your OS locally from the browser.
-Upon saving, strong encryption using `AES-256-GCM` via the Web Crypto API is applied. Without the password, practical decryption is infeasible; still use a strong password (weak passwords can be attacked offline). New passwords need at least 8 characters.
+When a file password is set, saving encrypts the file with `AES-256-GCM` via the Web Crypto API. Without the password, practical decryption is infeasible; still use a strong password (weak passwords can be attacked offline). New passwords need at least 8 characters.
 
 - **🚨 Warning:** If you forget your password, data recovery is technically 100% impossible due to the encryption mechanism. Please manage your password with extreme care.
 - **💡 Recommended Browsers:** We strongly recommend using **Chrome** or **Edge**, which fully support direct overwrite saving (File System Access API). (Safari/Firefox will prompt a download save every time).

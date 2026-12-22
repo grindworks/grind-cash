@@ -75,6 +75,10 @@ export default {
   'toast.saved': 'データを保存しました',
   'toast.copied': 'コピーしました',
   'alert.restore_fail': '⚠️ 前回の未保存データが破損しているため、復元を中止しました。',
+  'confirm.changed_elsewhere':
+    '「{0}」は、開いた後にこの画面の外で変更されています。\n\nその変更を上書きして保存しますか？ 両方を残すには、キャンセルして「複製して保存する」を使ってください。',
+  'confirm.csv_date_order':
+    'このファイルの日付は、月と日の順番がどちらにも読めます。\n\n「{0}」を {1} として読み込みますか？',
   'confirm.discard_changes': '未保存のデータがあります。変更を破棄して別のファイルを開きますか？',
   'confirm.currency_round':
     '{0} に変更すると、このブロックの明細 {1} 件の金額を {0} の桁数に丸めます。元の通貨に戻しても金額は戻りません。続けますか？',
@@ -116,7 +120,7 @@ export default {
   'cmd.export_title': 'CSVエクスポート (Export CSV)',
   'cmd.editdict_title': 'カスタム科目辞書を編集',
   'cmd.ai_title': 'AI用プロンプトをコピー (AI)',
-  'cmd.markdown_title': 'Markdownとしてコピー (GrindSite用)',
+  'cmd.markdown_title': 'Markdownとしてコピー',
   'cmd.expandall_title': 'すべてのブロックを展開する',
   'cmd.collapseall_title': 'すべてのブロックを折りたたむ',
   'cmd.calc_copied': '{0} をコピーしました',

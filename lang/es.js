@@ -75,6 +75,10 @@ export default {
   'toast.saved': 'Los datos se han guardado',
   'toast.copied': 'Copiado al portapapeles',
   'alert.restore_fail': '⚠️ Error al restaurar porque la copia de seguridad anterior está dañada.',
+  'confirm.changed_elsewhere':
+    '«{0}» se ha modificado fuera de esta ventana desde que lo abriste.\n\n¿Guardar y reemplazar esos cambios? Para conservar ambos, cancela y usa «Guardar como copia».',
+  'confirm.csv_date_order':
+    'Las fechas de este archivo pueden empezar por el mes o por el día.\n\n¿Leer «{0}» como {1}?',
   'confirm.discard_changes': 'Tienes cambios sin guardar. ¿Descartarlos y abrir otro archivo?',
   'confirm.currency_round':
     'Al cambiar a {0}, se redondearán {1} importe(s) de este bloque a los decimales de {0}. Volver a la moneda anterior no los restaurará. ¿Continuar?',
@@ -117,7 +121,7 @@ export default {
   'cmd.export_title': 'Exportar CSV (Exportar CSV)',
   'cmd.editdict_title': 'Editar diccionario de cuentas personalizado',
   'cmd.ai_title': 'Copiar prompt de formato IA (IA)',
-  'cmd.markdown_title': 'Copiar lista como Markdown (para GrindSite)',
+  'cmd.markdown_title': 'Copiar lista como Markdown',
   'cmd.expandall_title': 'Expandir todos los bloques',
   'cmd.collapseall_title': 'Contraer todos los bloques',
   'cmd.calc_copied': 'Copiado {0}',

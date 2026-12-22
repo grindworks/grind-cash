@@ -75,6 +75,10 @@ export default {
   'toast.saved': 'Data has been saved',
   'toast.copied': 'Copied to clipboard',
   'alert.restore_fail': '⚠️ Failed to restore because the previous backup data is corrupted.',
+  'confirm.changed_elsewhere':
+    '“{0}” has been changed outside this window since you opened it.\n\nSave and replace those changes? To keep both, cancel and use “Save as a Copy”.',
+  'confirm.csv_date_order':
+    'The dates in this file could be month first or day first.\n\nRead “{0}” as {1}?',
   'confirm.discard_changes': 'You have unsaved changes. Discard them and open another file?',
   'confirm.currency_round':
     'Switching to {0} rounds {1} item amount(s) in this block to match its decimal places. This cannot be undone by switching back. Continue?',
@@ -114,7 +118,7 @@ export default {
   'cmd.export_title': 'Export CSV (Export CSV)',
   'cmd.editdict_title': 'Edit Custom Account Dictionary',
   'cmd.ai_title': 'Copy AI Formatting Prompt (AI)',
-  'cmd.markdown_title': 'Copy List as Markdown (for GrindSite)',
+  'cmd.markdown_title': 'Copy List as Markdown',
   'cmd.expandall_title': 'Expand All Blocks',
   'cmd.collapseall_title': 'Collapse All Blocks',
   'cmd.calc_copied': 'Copied {0}',

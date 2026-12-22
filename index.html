@@ -107,7 +107,7 @@
                 "name": "How is my data protected in Cash?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Before saving, your database is encrypted in the browser with AES-256-GCM via the Web Crypto API. Without your password the file cannot be read, so choose a strong password."
+                  "text": "Set a file password and your database is encrypted in the browser with AES-256-GCM via the Web Crypto API before it is saved. Without that password the file cannot be read, so choose a strong one and keep it safe. A file saved without a password is not encrypted."
                 }
               }
             ]
@@ -152,8 +152,8 @@
           <h2>Cash - Fast Entry Accounting Hub</h2>
           <p>A cash management and accounting hub for fast entry and clean export.</p>
           <p lang="ja">
-            Cashは、日々の入力を素早く済ませ、CSVで会計システムへ渡す会計中継アプリです。サーバーの用意はいらず、データはAES-256-GCMで暗号化して
-            WebAssembly SQLiteのファイルに保存します。
+            Cashは、日々の入力を素早く済ませ、CSVで会計システムへ渡す会計中継アプリです。サーバーの用意はいらず、データは
+            WebAssembly SQLiteのファイルに保存します。パスワードを設定すると、AES-256-GCMで暗号化します。
           </p>
         </header>
         <section>
@@ -164,7 +164,7 @@
               No SaaS subscriptions, no account; your data stays in your browser.
             </li>
             <li>
-              <strong>Encryption:</strong> Client-side AES-256-GCM encryption for your database files.
+              <strong>Encryption:</strong> Client-side AES-256-GCM encryption for database files with a password.
             </li>
             <li>
               <strong>Installable:</strong> Progressive Web App (PWA) that keeps working without a

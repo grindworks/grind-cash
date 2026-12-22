@@ -30,3 +30,6 @@ Values, formats, past faults and reasons for this product. `AGENTS.md` is what t
 - The field being edited is committed to the old file first, and the old rows are removed before the new ones are drawn, because row ids repeat across files.
 - Text typed into an add row but not added keeps the file marked as unsaved after a save, with a message.
 - A backup the user chose to keep at startup (`keepStoredDraft`) survives opening and saving files. Only a newer backup replaces it.
+- A file changed outside the window since it was opened or saved (size or time differs) asks before it is overwritten.
+- A save writes to the file that was open when it started, even if a dialog waits in between.
+- CSV import: the date order (day/month or month/day) is decided for the whole column; the user is asked when every row fits both, and a column that mixes them is refused. Rows without a date are skipped and counted. A saved preset also sets the encoding.

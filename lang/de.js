@@ -77,6 +77,10 @@ export default {
   'toast.copied': 'In Zwischenablage kopiert',
   'alert.restore_fail':
     '⚠️ Wiederherstellung fehlgeschlagen, da das vorherige Backup beschädigt ist.',
+  'confirm.changed_elsewhere':
+    '„{0}“ wurde seit dem Öffnen außerhalb dieses Fensters geändert.\n\nSpeichern und diese Änderungen ersetzen? Um beides zu behalten, abbrechen und „Als Kopie speichern“ verwenden.',
+  'confirm.csv_date_order':
+    'Die Datumsangaben in dieser Datei können mit dem Monat oder mit dem Tag beginnen.\n\n„{0}“ als {1} lesen?',
   'confirm.discard_changes':
     'Du hast ungespeicherte Änderungen. Verwerfen und andere Datei öffnen?',
   'confirm.currency_round':
@@ -119,7 +123,7 @@ export default {
   'cmd.export_title': 'CSV exportieren (CSV-Export)',
   'cmd.editdict_title': 'Benutzerdefiniertes Kontowörterbuch bearbeiten',
   'cmd.ai_title': 'AI-Formatierungs-Prompt kopieren (AI)',
-  'cmd.markdown_title': 'Liste als Markdown kopieren (für GrindSite)',
+  'cmd.markdown_title': 'Liste als Markdown kopieren',
   'cmd.expandall_title': 'Alle Blöcke ausklappen',
   'cmd.collapseall_title': 'Alle Blöcke einklappen',
   'cmd.calc_copied': '{0} kopiert',

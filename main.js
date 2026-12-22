@@ -842,6 +842,16 @@ function commitActiveEdit() {
   if (el && el.hasAttribute('data-field') && typeof el.blur === 'function') el.blur();
 }
 
+// Remove legacy localStorage settings once a saved file holds them
+function clearMigratedSettings() {
+  try {
+    for (const key of db.copiedLegacySettings || []) localStorage.removeItem(key);
+    db.copiedLegacySettings = [];
+  } catch (e) {
+    // Blocked site data must not make a finished save look failed
+  }
+}
+
 function migrateDatabase() {
   if (!db) return;
   try {
@@ -898,9 +908,9 @@ function migrateDatabase() {
             checkStmt.reset();
 
             if (!exists) {
+              // Keep the localStorage copy until a file save (clearMigratedSettings), so nothing is lost
               insertStmt.run([key, oldVal]);
-              localStorage.removeItem(key);
-              setDirty(true);
+              db.copiedLegacySettings = [...(db.copiedLegacySettings || []), key];
             }
           }
         }
@@ -1190,20 +1200,20 @@ function evaluateMath(expr, { raw = false } = {}) {
 
     normalized = normalizeNumberSeparators(normalized);
 
-    if (/^\([\d,.]+\)$/.test(normalized)) {
-      normalized = '-' + normalized.replace(/[()]/g, '');
-    }
-    if (normalized.endsWith('-') && !normalized.startsWith('-')) {
-      normalized = '-' + normalized.slice(0, -1);
-    }
-
+    // Read the sign after the currency marker is gone, so ($100) and 100- are negative
+    const withoutCurrency = normalized
+      .replace(AMOUNT_CURRENCY_TOKENS, '')
+      .replace(/\s+/g, '')
+      .replace(/^\(([\d,.]+)\)$/, '-$1')
+      .replace(/^([\d.]+)-$/, '-$1');
     // Reject anything that is not a number, operator or currency marker (1e3, 12abc, 1O0)
-    const withoutCurrency = normalized.replace(AMOUNT_CURRENCY_TOKENS, '').replace(/\s+/g, '');
     if (/[^0-9+\-*/().]/.test(withoutCurrency)) return null;
     const sanitized = withoutCurrency.replace(/^\+/, '');
     if (!sanitized) return null;
     if (sanitized.includes('**')) return null;
 
+    // A minus before a parenthesis binds tighter than * and /, so 6/-(2) is -3
+    const NEGATE = '~';
     let tokens = [];
     let numStr = '';
     for (let i = 0; i < sanitized.length; i++) {
@@ -1216,7 +1226,7 @@ function evaluateMath(expr, { raw = false } = {}) {
         } else {
           if (numStr) {
             if (numStr === '-') {
-              tokens.push('-1', '*');
+              tokens.push('-1', NEGATE);
             } else {
               tokens.push(numStr);
             }
@@ -1226,12 +1236,9 @@ function evaluateMath(expr, { raw = false } = {}) {
         }
       }
     }
-    if (numStr) {
-      if (numStr === '-') tokens.push('-1', '*');
-      else tokens.push(numStr);
-    }
+    if (numStr) tokens.push(numStr);
 
-    const precedence = { '+': 1, '-': 1, '*': 2, '/': 2 };
+    const precedence = { '+': 1, '-': 1, '*': 2, '/': 2, [NEGATE]: 3 };
     const outputQueue = [];
     const operatorStack = [];
 
@@ -1242,7 +1249,7 @@ function evaluateMath(expr, { raw = false } = {}) {
           return null;
         }
         outputQueue.push(parseFloat(token));
-      } else if ('+-*/'.includes(token)) {
+      } else if (Object.hasOwn(precedence, token)) {
         while (
           operatorStack.length > 0 &&
           operatorStack[operatorStack.length - 1] !== '(' &&
@@ -1275,7 +1282,7 @@ function evaluateMath(expr, { raw = false } = {}) {
         if (a === undefined || b === undefined) return null;
         if (token === '+') evalStack.push(a + b);
         else if (token === '-') evalStack.push(a - b);
-        else if (token === '*') evalStack.push(a * b);
+        else if (token === '*' || token === NEGATE) evalStack.push(a * b);
         else if (token === '/') evalStack.push(a / b);
       }
     }
@@ -1611,6 +1618,43 @@ window.createCollectionRecord = function (id) {
   }
 };
 
+// Read a date typed into a row. Returns null when the format is unknown; the caller checks the calendar.
+// `order` names the order assumed for a date that does not show it
+function parseTypedDate(val, lang, defaultYear) {
+  const yearOf = (text) =>
+    !text ? defaultYear : text.length === 2 ? 2000 + Number(text) : Number(text);
+
+  const ymd = val.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+  if (ymd) return { y: Number(ymd[1]), m: Number(ymd[2]), d: Number(ymd[3]) };
+
+  // Dots are always day first: 31.12. / 31.12.26 / 31.12.2026
+  const dotted = val.match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}|\d{2})?)?$/);
+  if (dotted) {
+    return { y: yearOf(dotted[3]), m: Number(dotted[2]), d: Number(dotted[1]), order: 'DD.MM' };
+  }
+
+  const parts = val.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{4}|\d{2}))?$/);
+  if (!parts) return null;
+  const first = Number(parts[1]);
+  const second = Number(parts[2]);
+  const hasShortYear = !!parts[3] && parts[3].length === 2;
+  if (hasShortYear && lang === 'ja') {
+    return { y: 2000 + first, m: second, d: Number(parts[3]), order: 'YY/MM/DD' };
+  }
+  let isMonthFirst = lang === 'en' || lang === 'ja';
+  // With a two-digit year a number over 12 may be the year, so only the language decides
+  if (!hasShortYear) {
+    if (first > 12 && second <= 12) isMonthFirst = false;
+    else if (second > 12 && first <= 12) isMonthFirst = true;
+  }
+  return {
+    y: yearOf(parts[3]),
+    m: isMonthFirst ? first : second,
+    d: isMonthFirst ? second : first,
+    order: isMonthFirst ? 'MM/DD' : 'DD/MM',
+  };
+}
+
 async function updateRecord(id, field, newValue, element) {
   if (!db) return;
 
@@ -1674,75 +1718,27 @@ async function updateRecord(id, field, newValue, element) {
     val = val.replace(/[０-９／－]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xfee0));
     val = val.replace(/[ー−]/g, '-');
 
-    let match = val.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
-    if (match) {
-      let year = new Date().getFullYear();
-      if (element && element.hasAttribute('data-year')) {
-        year = parseInt(element.getAttribute('data-year'), 10);
-      }
-
-      const currentAppLang = (window.I18n && window.I18n.getLang()) || 'en';
-      const isMonthFirst = currentAppLang === 'en' || currentAppLang === 'ja';
-
-      let firstNum = parseInt(match[1], 10);
-      let secondNum = parseInt(match[2], 10);
-      let m, d;
-
-      if (firstNum > 12 && secondNum <= 12) {
-        d = firstNum;
-        m = secondNum;
-      } else if (secondNum > 12 && firstNum <= 12) {
-        m = firstNum;
-        d = secondNum;
-      } else {
-        if (isMonthFirst) {
-          m = firstNum;
-          d = secondNum;
-        } else {
-          d = firstNum;
-          m = secondNum;
-        }
-      }
-
-      const dateObj = new Date(year, m - 1, d);
-      if (
-        dateObj.getFullYear() !== year ||
-        dateObj.getMonth() !== m - 1 ||
-        dateObj.getDate() !== d
-      ) {
-        await appAlert(
-          window._t('alert.invalid_date') +
-            ' ' +
-            window._t('alert.detected_date_format', isMonthFirst ? 'MM/DD' : 'DD/MM'),
-        );
-        renderData();
-        return;
-      }
-      val = `${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')} 00:00:00`;
-    } else {
-      let matchFull = val.match(/^(\d{2}|\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
-      if (matchFull) {
-        let y = parseInt(matchFull[1], 10);
-        if (y < 100) y += 2000;
-        const m = parseInt(matchFull[2], 10);
-        const d = parseInt(matchFull[3], 10);
-        const dateObj = new Date(y, m - 1, d);
-        if (
-          dateObj.getFullYear() !== y ||
-          dateObj.getMonth() !== m - 1 ||
-          dateObj.getDate() !== d
-        ) {
-          await appAlert(window._t('alert.invalid_date'));
-          renderData();
-          return;
-        }
-        val = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')} 00:00:00`;
-      } else {
-        await appAlert(window._t('alert.invalid_date_format'));
-        renderData();
-        return;
-      }
+    let year = new Date().getFullYear();
+    if (element && element.hasAttribute('data-year')) {
+      year = parseInt(element.getAttribute('data-year'), 10);
     }
+    const currentAppLang = (window.I18n && window.I18n.getLang()) || 'en';
+    const typed = parseTypedDate(val, currentAppLang, year);
+    if (!typed) {
+      await appAlert(window._t('alert.invalid_date_format'));
+      renderData();
+      return;
+    }
+    const dateObj = createStrictDate(typed.y, typed.m, typed.d);
+    if (isNaN(dateObj.getTime())) {
+      await appAlert(
+        window._t('alert.invalid_date') +
+          (typed.order ? ' ' + window._t('alert.detected_date_format', typed.order) : ''),
+      );
+      renderData();
+      return;
+    }
+    val = `${typed.y}-${String(typed.m).padStart(2, '0')}-${String(typed.d).padStart(2, '0')} 00:00:00`;
   }
 
   const checkQuery = `SELECT ${field} FROM records WHERE id = ?`;
@@ -3484,6 +3480,36 @@ function keepPendingEntryUnsaved() {
   showToast(window._t('toast.pending_entry'), '⚠️', { duration: 6000 });
 }
 
+// Size and time of the open file as this tab last read or wrote it
+let knownFileState = null;
+
+async function rememberFileState(handle, file = null) {
+  try {
+    const current = file || (await handle.getFile());
+    knownFileState = { handle, size: current.size, lastModified: current.lastModified };
+  } catch (e) {
+    knownFileState = null;
+  }
+}
+
+// Ask before replacing changes that another app, tab or synced device made to the open file
+async function confirmFileUnchanged(handle) {
+  if (!knownFileState || knownFileState.handle !== handle) return true;
+  let current;
+  try {
+    current = await handle.getFile();
+  } catch (e) {
+    return true; // Missing or unreadable: the write below reports it
+  }
+  if (
+    current.size === knownFileState.size &&
+    current.lastModified === knownFileState.lastModified
+  ) {
+    return true;
+  }
+  return appConfirm(window._t('confirm.changed_elsewhere', handle.name));
+}
+
 async function saveGrindFile(isSaveAs = false) {
   if (!db || isFrozenByOtherTab) return;
   if (isSaving) return;
@@ -3634,6 +3660,7 @@ async function saveGrindFile(isSaveAs = false) {
           (await appConfirm(window._t('confirm.mark_downloaded_saved')))
         ) {
           setDirty(false);
+          clearMigratedSettings();
           passwordNotSaved = false;
           keepPendingEntryUnsaved();
         }
@@ -3655,9 +3682,13 @@ async function saveGrindFile(isSaveAs = false) {
       }
     }
 
+    if (!(await confirmFileUnchanged(targetFileHandle))) return;
+
     const writable = await targetFileHandle.createWritable();
     await writable.write(data);
     await writable.close();
+    await rememberFileState(targetFileHandle);
+    clearMigratedSettings();
     passwordNotSaved = false;
     if (dirtyEpoch === epochAtExport) setDirty(false);
 
@@ -3815,6 +3846,7 @@ async function processFileHandle(handle, isDummy = false) {
     setActiveQuickPeriodButton(null);
 
     fileHandle = handle;
+    rememberFileState(handle, file);
     setDirty(false);
 
     showToast(window._t('toast.file_loaded', file.name), '<span class="text-primary-100">📂</span>');
@@ -3954,7 +3986,7 @@ async function exportCSV(format = 'generic') {
   // 2. Map data
   values.forEach((row) => {
     const id = row[0];
-    const dateStr = row[1] ? row[1].split(' ')[0] : '';
+    const dateStr = row[1] ? String(row[1]).split(' ')[0] : '';
     const account = row[2] || window._t('label.unclassified');
     const amount = parseFloat(row[3] || 0);
     const memo = row[4] ? row[4].toString() : '';
@@ -3970,6 +4002,7 @@ async function exportCSV(format = 'generic') {
       return str;
     };
 
+    const safeDate = sanitizeCSV(dateStr).replace(/"/g, '""');
     const safeAccount = sanitizeCSV(account).replace(/"/g, '""');
     const safeMemo = sanitizeCSV(memo).replace(/"/g, '""');
     const safeParentMemo = sanitizeCSV(parentMemo).replace(/"/g, '""');
@@ -3980,7 +4013,7 @@ async function exportCSV(format = 'generic') {
       // Xero: Put Account in Payee and block name in Reference
       csvRows.push(
         [
-          `"${dateStr}"`,
+          `"${safeDate}"`,
           amount.toString(),
           `"${safeAccount}"`,
           `"${safeMemo}"`,
@@ -3994,13 +4027,13 @@ async function exportCSV(format = 'generic') {
         /"/g,
         '""',
       );
-      csvRows.push([`"${dateStr}"`, `"${qbDescription}"`, amount.toString()].join(','));
+      csvRows.push([`"${safeDate}"`, `"${qbDescription}"`, amount.toString()].join(','));
     } else {
       // Generic
       csvRows.push(
         [
           `"${id}"`,
-          `"${dateStr}"`,
+          `"${safeDate}"`,
           `"${safeAccount}"`,
           amount.toString(),
           `"${safeCurrency}"`,
@@ -4109,10 +4142,47 @@ function showCSVModal() {
   document.body.style.overflow = 'hidden';
   setAppInert(true);
 
-  // Reset per-file state; a selected preset overrides it in updateCSVPreview
+  // Reset per-file state; a selected preset overrides it
   document.getElementById('csv-skip-rows').value = 1;
+  document.getElementById('csv-encoding').value = 'utf-8';
   loadCSVPresets();
   updateCSVPreview();
+}
+
+// Pick the separator whose count per line is the same on the most lines, looking outside quotes
+function detectCsvDelimiter(text) {
+  const candidates = [',', ';', '\t'];
+  const lines = [];
+  let counts = [0, 0, 0];
+  let hasText = false;
+  let inQuotes = false;
+  for (let i = 0; i <= text.length && lines.length < 50; i++) {
+    const char = text[i];
+    if (char === '"') inQuotes = !inQuotes;
+    if (char === undefined || ((char === '\n' || char === '\r') && !inQuotes)) {
+      if (hasText) lines.push(counts);
+      counts = [0, 0, 0];
+      hasText = false;
+      continue;
+    }
+    hasText = true;
+    const index = inQuotes ? -1 : candidates.indexOf(char);
+    if (index !== -1) counts[index]++;
+  }
+
+  let best = { delimiter: ',', lines: 0, count: 0 };
+  candidates.forEach((delimiter, index) => {
+    const tally = new Map();
+    lines.forEach((line) => {
+      if (line[index] > 0) tally.set(line[index], (tally.get(line[index]) || 0) + 1);
+    });
+    tally.forEach((lineCount, count) => {
+      if (lineCount > best.lines || (lineCount === best.lines && count > best.count)) {
+        best = { delimiter, lines: lineCount, count };
+      }
+    });
+  });
+  return best.delimiter;
 }
 
 function updateCSVPreview() {
@@ -4128,13 +4198,14 @@ function updateCSVPreview() {
     } catch (e) {
       const appLang =
         (window.I18n && typeof window.I18n.getLang === 'function' && window.I18n.getLang()) || 'en';
-      if (encoding === 'utf-8' && appLang === 'ja') {
+      if (encoding === 'utf-8') {
+        // Not UTF-8, so try the older encoding usual for the language
+        const fallback = appLang === 'ja' ? 'sjis' : 'windows-1252';
         try {
-          const sjisDecoder = new TextDecoder('sjis', { fatal: true });
-          text = sjisDecoder.decode(pendingCSVBuffer);
-          encoding = 'sjis';
-          document.getElementById('csv-encoding').value = 'sjis';
-        } catch (sjisErr) {
+          text = new TextDecoder(fallback, { fatal: true }).decode(pendingCSVBuffer);
+          encoding = fallback;
+          document.getElementById('csv-encoding').value = fallback;
+        } catch (fallbackErr) {
           throw e;
         }
       } else {
@@ -4145,6 +4216,7 @@ function updateCSVPreview() {
     let currentLine = [];
     let currentCellStr = '';
     let inQuotes = false;
+    const delimiter = detectCsvDelimiter(text);
     for (let i = 0; i < text.length; i++) {
       const char = text[i];
       const nextChar = text[i + 1];
@@ -4155,7 +4227,7 @@ function updateCSVPreview() {
         i++;
       } else if (char === '"') {
         inQuotes = !inQuotes;
-      } else if (char === ',' && !inQuotes) {
+      } else if (char === delimiter && !inQuotes) {
         currentLine.push(currentCellStr);
         currentCellStr = '';
       } else if ((char === '\n' || char === '\r') && !inQuotes) {
@@ -4261,7 +4333,6 @@ function updateCSVPreview() {
       defaultMemo = preset.memo;
       defaultAmount = preset.amount;
       defaultSkip = preset.skipRows;
-      document.getElementById('csv-encoding').value = preset.encoding || 'utf-8';
       document.getElementById('csv-preset-delete-btn').disabled = false;
     }
   }
@@ -4370,9 +4441,59 @@ function closeCSVModal() {
   pendingCSVBuffer = null;
 }
 
+// Accept yyyy-mm-dd, yyyy/mm/dd, yyyy.mm.dd, yyyy年m月d日 and yyyymmdd (ignoring a trailing time),
+// dd.mm.yyyy, and slash or hyphen dates in the order given by isMonthFirst
+function parseCsvDate(text, isMonthFirst) {
+  const iso =
+    text.match(/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?(?![\d.\/\-])/) ||
+    text.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (iso) return createStrictDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
+
+  const dotted = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (dotted) return createStrictDate(Number(dotted[3]), Number(dotted[2]), Number(dotted[1]));
+
+  const parts = text.match(CSV_AMBIGUOUS_DATE);
+  if (!parts) return new Date(NaN);
+  const year = parts[3] ? Number(parts[3]) : new Date().getFullYear();
+  const first = Number(parts[1]);
+  const second = Number(parts[2]);
+  return isMonthFirst
+    ? createStrictDate(year, first, second)
+    : createStrictDate(year, second, first);
+}
+
+const CSV_AMBIGUOUS_DATE = /^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{4}))?$/;
+
+// One file uses one order: take it from any date with a number over 12, and ask when none shows it.
+// Returns null when the user accepts neither order
+async function resolveCsvDateOrder(dates) {
+  const lang = (window.I18n && window.I18n.getLang()) || 'en';
+  const usualOrder = lang === 'en' || lang === 'ja';
+  let sample = null;
+  let hasMonthFirst = false;
+  let hasDayFirst = false;
+  for (const text of dates) {
+    const parts = text.match(CSV_AMBIGUOUS_DATE);
+    if (!parts) continue;
+    const first = Number(parts[1]);
+    const second = Number(parts[2]);
+    if (first > 12) hasDayFirst = true;
+    else if (second > 12) hasMonthFirst = true;
+    else if (first !== second && !sample) sample = text;
+  }
+  // Mixed orders: one of the rows fails the calendar check and stops the import
+  if (hasMonthFirst || hasDayFirst) return hasMonthFirst === hasDayFirst ? usualOrder : hasMonthFirst;
+  if (!sample) return usualOrder;
+
+  for (const isMonthFirst of [usualOrder, !usualOrder]) {
+    const date = parseCsvDate(sample, isMonthFirst);
+    const label = date.toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+    if (await appConfirm(window._t('confirm.csv_date_order', sample, label))) return isMonthFirst;
+  }
+  return null;
+}
+
 async function executeCSVImport() {
-  const currentAppLang = (window.I18n && window.I18n.getLang()) || 'en';
-  const isMonthFirst = currentAppLang === 'en' || currentAppLang === 'ja';
   const mapDate = parseInt(document.getElementById('map-date').value, 10);
   const mapAccount = parseInt(document.getElementById('map-account').value, 10);
   const mapMemo = parseInt(document.getElementById('map-memo').value, 10);
@@ -4406,6 +4527,13 @@ async function executeCSVImport() {
     await appAlert(window._t('alert.too_many_import_rows', rowsToProcess, MAX_IMPORT_ROWS));
   }
   const endIndex = Math.min(dataToImport.length, startIndex + MAX_IMPORT_ROWS);
+
+  const isMonthFirst =
+    mapDate === -1 ||
+    (await resolveCsvDateOrder(
+      dataToImport.slice(startIndex, endIndex).map((cols) => (cols[mapDate] || '').trim()),
+    ));
+  if (isMonthFirst === null) return;
 
   db.run('BEGIN TRANSACTION;');
   try {
@@ -4452,16 +4580,14 @@ async function executeCSVImport() {
           ? String(cols[mapAmount]).substring(0, 50)
           : '';
 
-      let normalizedAmount = rawAmount
+      const normalizedAmount = rawAmount
         .replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xfee0))
         .replace(/[ー−△]/g, '-');
-      const trimmedAmount = normalizedAmount.trim();
-      if (/^\([\d,.]+\)$/.test(trimmedAmount))
-        normalizedAmount = '-' + trimmedAmount.replace(/[()]/g, '');
       // Same locale-aware separator rules as typed amounts; stray text means a wrong column, so skip the row
       const unmarkedAmount = normalizeNumberSeparators(normalizedAmount)
         .replace(AMOUNT_CURRENCY_TOKENS, '')
         .replace(/\s+/g, '')
+        .replace(/^\(([\d.]+)\)$/, '-$1')
         .replace(/^\+/, '');
       const hasStrayText = /[^\d.\-]/.test(unmarkedAmount) || (unmarkedAmount.match(/\./g) || []).length > 1;
       const amountStr = hasStrayText ? '' : unmarkedAmount;
@@ -4477,70 +4603,10 @@ async function executeCSVImport() {
         if (amount > 10000000000000 || amount < -10000000000000) amount = NaN;
       }
 
-      if (!isNaN(amount)) {
-        let parsedDate = new Date(NaN);
-        const trimmedDate = dateStr ? dateStr.trim() : '';
-
-        if (trimmedDate) {
-          // Accept yyyy-mm-dd, yyyy/mm/dd, yyyy.mm.dd, yyyy年m月d日 and yyyymmdd; ignore a trailing time
-          const isoMatch =
-            trimmedDate.match(/^(\d{4})[\/\-.年](\d{1,2})[\/\-.月](\d{1,2})日?(?![\d.\/\-])/) ||
-            trimmedDate.match(/^(\d{4})(\d{2})(\d{2})$/);
-          if (isoMatch) {
-            parsedDate = createStrictDate(
-              parseInt(isoMatch[1], 10),
-              parseInt(isoMatch[2], 10),
-              parseInt(isoMatch[3], 10),
-            );
-          } else if (/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(trimmedDate)) {
-            const parts = trimmedDate.split('.');
-            parsedDate = createStrictDate(
-              parseInt(parts[2], 10),
-              parseInt(parts[1], 10),
-              parseInt(parts[0], 10),
-            );
-          } else if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(trimmedDate)) {
-            const parts = trimmedDate.split(/[\/\-]/);
-            let m, d;
-            let firstNum = parseInt(parts[0], 10);
-            let secondNum = parseInt(parts[1], 10);
-
-            if (firstNum > 12 && secondNum <= 12) {
-              d = firstNum;
-              m = secondNum;
-            } else if (secondNum > 12 && firstNum <= 12) {
-              m = firstNum;
-              d = secondNum;
-            } else if (isMonthFirst) {
-              m = firstNum;
-              d = secondNum;
-            } else {
-              d = firstNum;
-              m = secondNum;
-            }
-            parsedDate = createStrictDate(parseInt(parts[2], 10), m, d);
-          } else if (/^\d{1,2}[\/\-]\d{1,2}$/.test(trimmedDate)) {
-            const parts = trimmedDate.split(/[\/\-]/);
-            const currentYear = new Date().getFullYear();
-            let firstNum = parseInt(parts[0], 10);
-            let secondNum = parseInt(parts[1], 10);
-            let m, d;
-            if (firstNum > 12 && secondNum <= 12) {
-              d = firstNum;
-              m = secondNum;
-            } else if (secondNum > 12 && firstNum <= 12) {
-              m = firstNum;
-              d = secondNum;
-            } else if (isMonthFirst) {
-              m = firstNum;
-              d = secondNum;
-            } else {
-              d = firstNum;
-              m = secondNum;
-            }
-            parsedDate = createStrictDate(currentYear, m, d);
-          }
-        }
+      // A total or note line has no date; today's date would be a wrong entry
+      const isDateMissing = mapDate !== -1 && dateStr === '';
+      if (!isNaN(amount) && !isDateMissing) {
+        const parsedDate = parseCsvDate(dateStr, isMonthFirst);
 
         let finalAccountStr = accountStr;
         if (!finalAccountStr && memo && suggestStmt) {
@@ -5633,8 +5699,21 @@ async function applyFeeSplit(rate, fixed, label) {
       isNewForm = true;
     }
   } else if (activeEl.getAttribute('data-field') === 'amount') {
-    amountVal = activeEl.tagName === 'INPUT' ? activeEl.value.trim() : activeEl.innerText.trim();
     id = parseInt(activeEl.getAttribute('data-id'), 10);
+  }
+
+  // The row shows its amount in the browser's number format, which the app language may read otherwise
+  let storedAmount = null;
+  if (id) {
+    let amountStmt;
+    try {
+      amountStmt = db.prepare('SELECT amount FROM records WHERE id = ?');
+      amountStmt.bind([id]);
+      if (amountStmt.step()) storedAmount = amountStmt.get()[0];
+    } finally {
+      if (amountStmt) amountStmt.free();
+    }
+    amountVal = storedAmount === null ? '' : String(storedAmount);
   }
 
   if (!amountVal) {
@@ -5642,8 +5721,8 @@ async function applyFeeSplit(rate, fixed, label) {
     return;
   }
 
-  const rawGross = evaluateMath(amountVal, { raw: true });
-  if (rawGross === null) {
+  const rawGross = id ? Number(storedAmount) : evaluateMath(amountVal, { raw: true });
+  if (rawGross === null || !Number.isFinite(rawGross)) {
     await appAlert(window._t('error.split_invalid'));
     return;
   }
@@ -5795,6 +5874,15 @@ function loadCSVPresets() {
 
 // 2. Handle select change
 function handlePresetChange() {
+  // Set the encoding before the file is decoded; later the user may still change it
+  let preset = null;
+  try {
+    const presets = JSON.parse(getDbSetting('csv_presets', '[]'));
+    preset = presets[parseInt(document.getElementById('csv-preset-select').value, 10)];
+  } catch (e) {
+    console.warn('Ignoring corrupted CSV presets:', e);
+  }
+  document.getElementById('csv-encoding').value = (preset && preset.encoding) || 'utf-8';
   updateCSVPreview();
 }
 
@@ -6462,3 +6550,22 @@ document.addEventListener('mousedown', (e) => {
     }
   }
 });
+
+// An app left open past midnight must not keep yesterday as the default date of the add rows
+let defaultDay = getTodayString();
+function refreshDefaultDay() {
+  const today = getTodayString();
+  if (document.hidden || today === defaultDay) return;
+  Object.keys(lastUsedDates).forEach((blockId) => {
+    if (lastUsedDates[blockId] === defaultDay) delete lastUsedDates[blockId];
+  });
+  document.querySelectorAll('#blocks-container .item-date').forEach((input) => {
+    if (input.value === defaultDay && input.defaultValue === defaultDay) {
+      input.defaultValue = today;
+      input.value = today;
+    }
+  });
+  defaultDay = today;
+}
+document.addEventListener('visibilitychange', refreshDefaultDay);
+window.addEventListener('focus', refreshDefaultDay);
