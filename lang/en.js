@@ -87,6 +87,8 @@ export default {
   'alert.write_permission_fail':
     'Could not get write permission. The browser may have revoked it.\n\nPlease try "Save As".',
   'toast.saved_to': 'Saved data to "{0}"',
+  'toast.pending_entry':
+    'Saved, but some typed text has not been added yet. Press Enter in that row to add it, then save again.',
   'toast.save_error': 'Error: Failed to save file. Check disk capacity and permissions.',
   'alert.multi_tab':
     '⚠️ Cash is already open in another tab or window.\n\nTo prevent data conflicts, please do not edit in this tab.',

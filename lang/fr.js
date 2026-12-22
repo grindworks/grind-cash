@@ -90,6 +90,8 @@ export default {
   'alert.write_permission_fail':
     "Impossible d'obtenir l'autorisation d'écriture. Le navigateur l'a peut-être révoquée.\n\nVeuillez essayer \"Enregistrer sous\".",
   'toast.saved_to': 'Données enregistrées sous "{0}"',
+  'toast.pending_entry':
+    "Enregistré, mais une saisie n'a pas encore été ajoutée. Appuyez sur Entrée dans la ligne, puis enregistrez à nouveau.",
   'toast.save_error':
     "Erreur : Échec de l'enregistrement du fichier. Vérifiez l'espace disque et les autorisations.",
   'alert.multi_tab':

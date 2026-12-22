@@ -90,6 +90,8 @@ export default {
   'alert.write_permission_fail':
     'Schreibberechtigung konnte nicht eingeholt werden. Der Browser hat sie möglicherweise widerrufen.\n\nVersuche es bitte mit „Speichern unter“.',
   'toast.saved_to': 'Daten unter "{0}" gespeichert',
+  'toast.pending_entry':
+    'Gespeichert, aber eine Eingabe wurde noch nicht hinzugefügt. Drücken Sie in der Zeile die Eingabetaste und speichern Sie erneut.',
   'toast.save_error':
     'Fehler: Speichern fehlgeschlagen. Überprüfe Speicherplatz und Berechtigungen.',
   'alert.multi_tab':

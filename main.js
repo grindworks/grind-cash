@@ -15,6 +15,8 @@ const MAX_ITEMS_PER_BLOCK = 200;
 let draftTimer = null;
 let statusTimeoutId = null;
 let isSaving = false;
+let isSwitchingFile = false; // Set while old block elements are removed so their blur does not write to the new file
+let keepStoredDraft = false; // The user chose to keep the stored backup; only a newer backup may replace it
 let dirtyEpoch = 0;
 let draftPausedNotified = false;
 // Set when another tab owns the data; blocks every write path in this tab
@@ -326,6 +328,7 @@ async function saveDraft(uints) {
   try {
     const idb = await openDB();
     const tx = idb.transaction(STORE_NAME, 'readwrite');
+    keepStoredDraft = false;
     tx.objectStore(STORE_NAME).put(uints, 'latest_draft');
     await new Promise((resolve, reject) => {
       tx.oncomplete = () => resolve();
@@ -354,7 +357,7 @@ async function loadDraft() {
 }
 
 async function clearDraft() {
-  if (isFrozenByOtherTab) return;
+  if (isFrozenByOtherTab || keepStoredDraft) return;
   try {
     const idb = await openDB();
     const tx = idb.transaction(STORE_NAME, 'readwrite');
@@ -419,7 +422,10 @@ function setDirty(state) {
     clearDraft();
   }
 
-  if (isDirty === state) return;
+  if (isDirty === state) {
+    updateFileIndicators(); // The open file may have changed even if the state did not
+    return;
+  }
 
   isDirty = state;
   const badge = document.getElementById('dirty-badge');
@@ -800,6 +806,42 @@ async function decryptWithPassword(encryptedData, password) {
   throw lastError;
 }
 
+// Accept only a plain records table with integer ids
+function hasSafeRecords(database) {
+  try {
+    const table = database.exec(
+      "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'records'",
+    );
+    const columns = database.exec('PRAGMA table_info(records)');
+    if (table.length === 0 || columns.length === 0) return false;
+    const names = columns[0].values.map((col) => col[1]);
+    if (!['id', 'parent_id', 'memo', 'amount', 'created_at'].every((name) => names.includes(name))) {
+      return false;
+    }
+    const unsafe = database.exec(
+      "SELECT 1 FROM records WHERE typeof(id) <> 'integer' OR typeof(parent_id) NOT IN ('integer', 'null') LIMIT 1",
+    );
+    return unsafe.length === 0;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Text typed into an add row or the new-block field but not added yet is not in the saved file
+function hasPendingEntry() {
+  return Array.from(
+    document.querySelectorAll(
+      '#new-block-memo, #blocks-container .item-memo, #blocks-container .item-amount',
+    ),
+  ).some((el) => el.value.trim() !== '');
+}
+
+// Commit the field being edited to the open file before another file replaces it
+function commitActiveEdit() {
+  const el = document.activeElement;
+  if (el && el.hasAttribute('data-field') && typeof el.blur === 'function') el.blur();
+}
+
 function migrateDatabase() {
   if (!db) return;
   try {
@@ -944,6 +986,8 @@ async function initSQLite() {
         initialData = Uints;
       } else if (await appConfirm(window._t('confirm.discard_draft'))) {
         await clearDraft();
+      } else {
+        keepStoredDraft = true;
       }
     }
 
@@ -958,7 +1002,7 @@ async function initSQLite() {
       } catch (dbError) {
         console.error('Draft restore failed', dbError);
         await appAlert(window._t('alert.restore_fail'));
-        await clearDraft();
+        keepStoredDraft = true; // Never delete a backup that could not be read
         if (db) {
           try {
             db.close();
@@ -1816,6 +1860,7 @@ async function updateRecord(id, field, newValue, element) {
         const d = val.split(' ')[0].split('-');
         // Verify array length is 3 (YYYY, MM, DD) before updating UI
         if (d.length === 3) {
+          element.setAttribute('data-year', d[0]);
           const currentAppLang = (window.I18n && window.I18n.getLang()) || 'en';
           if (currentAppLang === 'en' || currentAppLang === 'ja') {
             element.innerText = `${d[1]}/${d[2]}`;
@@ -2478,12 +2523,12 @@ function renderData(focusBlockId = null) {
               safeAmount = Number.isFinite(num) ? num : null;
             }
             return {
-              id,
-              parent_id,
-              memo,
+              id: Number(id),
+              parent_id: parent_id === null ? null : Number(parent_id),
+              memo: memo === null ? null : String(memo),
               amount: safeAmount,
-              created_at,
-              account,
+              created_at: created_at ? String(created_at) : null,
+              account: account === null ? null : String(account),
               is_exported: is_exported || 0,
               tax_rate: tax_rate || '',
               currency: currency || 'USD',
@@ -3432,12 +3477,20 @@ function duplicateRecord(id) {
   }
 }
 
+// After a save, stay unsaved and say so while an add row still holds text
+function keepPendingEntryUnsaved() {
+  if (!hasPendingEntry()) return;
+  setDirty(true);
+  showToast(window._t('toast.pending_entry'), '⚠️', { duration: 6000 });
+}
+
 async function saveGrindFile(isSaveAs = false) {
   if (!db || isFrozenByOtherTab) return;
   if (isSaving) return;
   isSaving = true;
 
   let targetFileHandle = fileHandle;
+  let passwordNotSaved = false; // A password set below protects nothing until the file is written
 
   let activeSelector = null;
   const activeEl = document.activeElement;
@@ -3497,6 +3550,7 @@ async function saveGrindFile(isSaveAs = false) {
         return;
       }
       await setMasterPassword(typedPassword);
+      passwordNotSaved = true;
     }
 
     // Warn before removing encryption from a protected file
@@ -3580,6 +3634,8 @@ async function saveGrindFile(isSaveAs = false) {
           (await appConfirm(window._t('confirm.mark_downloaded_saved')))
         ) {
           setDirty(false);
+          passwordNotSaved = false;
+          keepPendingEntryUnsaved();
         }
         showSaveSuccessFeedback();
         return;
@@ -3602,12 +3658,14 @@ async function saveGrindFile(isSaveAs = false) {
     const writable = await targetFileHandle.createWritable();
     await writable.write(data);
     await writable.close();
+    passwordNotSaved = false;
     if (dirtyEpoch === epochAtExport) setDirty(false);
 
     showToast(
       window._t('toast.saved_to', targetFileHandle.name),
       '<span class="text-emerald-400">💾</span>',
     );
+    keepPendingEntryUnsaved();
     showSaveSuccessFeedback();
     triggerHaptic();
   } catch (err) {
@@ -3615,6 +3673,7 @@ async function saveGrindFile(isSaveAs = false) {
     showToast(window._t('toast.save_error'), '<span class="text-red-400">❌</span>');
   } finally {
     isSaving = false;
+    if (passwordNotSaved) setDirty(true);
     if (activeSelector) {
       requestAnimationFrame(() => {
         try {
@@ -3642,6 +3701,7 @@ async function processFileHandle(handle, isDummy = false) {
     await appAlert(window._t('alert.db_engine_starting'));
     return;
   }
+  commitActiveEdit();
 
   try {
     const file = await handle.getFile();
@@ -3702,9 +3762,7 @@ async function processFileHandle(handle, isDummy = false) {
       newDb = new SQL.Database(Uints);
       newDb.exec('SELECT count(*) FROM sqlite_master');
       // A valid SQLite file without our table must not replace the open data
-      if (newDb.exec("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'records'").length === 0) {
-        throw new Error('Missing records table');
-      }
+      if (!hasSafeRecords(newDb)) throw new Error('Missing or unsafe records table');
     } catch (e) {
       if (newDb) {
         try {
@@ -3718,8 +3776,10 @@ async function processFileHandle(handle, isDummy = false) {
     db = newDb;
     try {
       migrateDatabase();
+      loadSettingsFromDb();
     } catch (migrateErr) {
       db = previousDb;
+      if (previousDb) loadSettingsFromDb();
       try {
         newDb.close();
       } catch (_) {}
@@ -3731,7 +3791,16 @@ async function processFileHandle(handle, isDummy = false) {
       } catch (e) {}
     }
     applyMasterKey(fileKey, fileKeyHash);
-    loadSettingsFromDb();
+
+    // Block ids repeat across files: drop the old elements so nothing typed in them reaches the new file
+    isSwitchingFile = true;
+    try {
+      document.querySelectorAll('#blocks-container > [id^="block-"]').forEach((el) => el.remove());
+      const newBlockInput = document.getElementById('new-block-memo');
+      if (newBlockInput) newBlockInput.value = '';
+    } finally {
+      isSwitchingFile = false;
+    }
 
     lastUsedDates = {};
     lastUsedAccounts = {};
@@ -3762,6 +3831,7 @@ async function processFileHandle(handle, isDummy = false) {
 
 async function loadGrindFile() {
   if (isFrozenByOtherTab) return;
+  commitActiveEdit();
   if (isDirty) {
     if (!(await appConfirm(window._t('confirm.discard_changes')))) return;
   }
@@ -6122,6 +6192,7 @@ document.addEventListener('focusout', (e) => {
   if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
     window.scrollTo(document.documentElement.scrollLeft, document.documentElement.scrollTop);
   }
+  if (isSwitchingFile) return;
   const target = e.target.closest('[data-action-blur]');
   if (target) {
     const action = target.getAttribute('data-action-blur');

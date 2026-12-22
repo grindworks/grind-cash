@@ -89,6 +89,8 @@ export default {
   'alert.write_permission_fail':
     'Impossibile ottenere l\'autorizzazione di scrittura. Il browser potrebbe averla revocata.\n\nProva "Salva come".',
   'toast.saved_to': 'Dati salvati in "{0}"',
+  'toast.pending_entry':
+    'Salvato, ma un testo digitato non è ancora stato aggiunto. Premi Invio nella riga e salva di nuovo.',
   'toast.save_error':
     'Errore: Impossibile salvare il file. Controlla lo spazio su disco e le autorizzazioni.',
   'alert.multi_tab':

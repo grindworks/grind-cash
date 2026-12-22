@@ -87,6 +87,8 @@ export default {
   'alert.write_permission_fail':
     'No se pudo obtener el permiso de escritura. El navegador puede haberlo revocado.\n\nPor favor, prueba con “Guardar como”.',
   'toast.saved_to': 'Datos guardados en "{0}"',
+  'toast.pending_entry':
+    'Guardado, pero hay texto que aún no se ha añadido. Pulse Intro en esa fila y vuelva a guardar.',
   'toast.save_error':
     'Error: No se pudo guardar el archivo. Comprueba la capacidad del disco y los permisos.',
   'alert.multi_tab':
